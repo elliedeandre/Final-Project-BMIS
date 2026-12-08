@@ -1,45 +1,56 @@
 # Where to Build Next?
 
-**Where to Build Next?** is a concept for a land-discovery and development research app. It is designed to help builders and contractors identify promising places to build, compare land opportunities, and understand the factors that could affect a new home's marketability.
+**Where to Build Next?** is a concept for helping builders and contractors find promising land, evaluate whether a site is suitable for a project, and understand whether a completed home may fit the surrounding housing market.
 
 ## The problem
 
-Finding the right place to build is difficult. Land may look attractive or affordable at first, but the price alone does not tell a builder whether a project is practical or likely to succeed.
+Finding good land to build on is more complicated than finding an affordable listing. A lot may look attractive, but builders need to know whether it is actually buildable and whether there is likely to be demand for the home they want to construct.
 
-Builders and contractors often need to research several disconnected sources to understand:
-- Whether a lot is listed at a reasonable price
-- What nearby homes are selling for and how quickly
-- Whether the area has demand for the type of home being considered
-- What zoning, lot dimensions, utilities, access, and development constraints may apply
-- Whether a duplex, starter home, or larger house is a realistic fit for the neighborhood
+Important questions are often spread across different sources:
 
-This research takes time, and missing an important detail can lead to expensive decisions.
+- Is the land priced reasonably compared with similar properties?
+- Does local zoning allow a single-family home, duplex, or other planned use?
+- Are the parcel's size, shape, slope, road access, and utilities suitable?
+- Are comparable homes selling nearby, and how long are they taking to sell?
+- Is there enough demand for the type of home being considered?
+- Could the expected land and construction costs make sense compared with local home values?
+
+Researching these factors separately takes time. Missing an important issue can turn an apparently good opportunity into an expensive mistake.
 
 ## The solution
 
-Where to Build Next? brings land and neighborhood research into one place. A user could search for a location or lot, compare promising opportunities, and open a property report that brings together market signals and buildability information.
+**Where to Build Next?** brings land discovery and early property evaluation into one place. The idea is to let a builder search for a lot, review the surrounding housing market, and rate the property's potential using consistent criteria.
 
-The concept is organized into three parts:
+The project includes an interactive concept demo:
 
-1. **Discover opportunities** — search and compare lots using listing information and local market context.
-2. **Review a lot** — see nearby comparable sales, asking prices, neighborhood trends, and property details.
-3. **Understand the fit** — evaluate zoning and site constraints alongside demand for a potential home type, such as a duplex or single-family home.
+### [Open the Land Opportunity Checker](index.html)
 
-Explore the pages:
-- [Meet the app](app.html)
-- [How the lot score works](scoring.html)
+Enter a property's nickname, choose the type of home you are considering, and rate six factors from 1 to 5. The demo calculates a weighted score for:
+
+1. Land and site condition
+2. Zoning and buildability
+3. Local housing demand
+4. Comparable sales
+5. Affordability
+6. Location and amenities
+
+The result is intended to help users compare opportunities and identify what needs more research. The score is a starting point—not a guarantee that a property is buildable, profitable, or that a finished home will sell.
+
+## Explore the project
+
+- [Interactive welcome page and land rating demo](index.html)
+- [Meet the app concept](app.html)
+- [How the lot score could work](scoring.html)
 
 ## Potential information sources
 
-A real version could combine properly licensed listing and market data from services such as Zillow, Redfin, and Realtor.com with public or authorized local information such as county assessor records, zoning maps, parcel data, permit records, and utility information.
+A future version could combine properly licensed real-estate listing and market information with public or authorized local sources, such as county assessor records, parcel data, zoning maps, permit records, utility information, and environmental or hazard information. Providers such as Zillow, Redfin, and Realtor.com may be relevant, subject to their API availability, terms, and licensing requirements.
 
-**Important:** This repository is a project concept and visual prototype, not a live property-search service. It does not currently connect to Zillow, Redfin, Realtor.com, MLS systems, or government databases. Listing access, APIs, data licenses, and local availability would need to be confirmed before implementation. Do not scrape websites or assume their data can be reused without permission.
+## Important limitations
 
-## What the app can and cannot tell you
+This repository is a concept and prototype, not a live property-search service. The rating demo uses values entered by the user; it does not connect to real listings, verify zoning, retrieve comparable sales, or calculate an actual resale forecast. A production version would need reliable, current data and appropriate permission to use it.
 
-The app is intended to support early research, not replace professional due diligence. Any marketability or resale outlook would be an estimate based on available comparable sales, pricing, time-on-market, and neighborhood trends. It cannot guarantee that a home will sell or make a project profitable.
-
-Before purchasing land or building, users would still need to verify zoning, title, surveys, access, utilities, environmental conditions, permits, construction costs, and financing with qualified professionals and local authorities.
+Before purchasing land or building, users should independently verify zoning, title, surveys, access, utilities, environmental conditions, permits, construction costs, and financing with qualified professionals and local authorities.
 
 ---
 
