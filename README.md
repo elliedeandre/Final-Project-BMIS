@@ -1,56 +1,50 @@
 # Where to Build Next?
 
-**Where to Build Next?** is a concept for helping builders and contractors find promising land, evaluate whether a site is suitable for a project, and understand whether a completed home may fit the surrounding housing market.
+**Where to Build Next?** is a monochrome, architecture-inspired web app concept for builders and contractors who need to compare land opportunities and assess whether a site may be suitable for a planned home.
 
 ## The problem
 
-Finding good land to build on is more complicated than finding an affordable listing. A lot may look attractive, but builders need to know whether it is actually buildable and whether there is likely to be demand for the home they want to construct.
+Finding good land is more complicated than finding an affordable listing. A lot may look attractive, but builders need to investigate zoning, parcel conditions, access, utilities, local housing demand, comparable sales, and project affordability. That information is often scattered across listing sites, county records, planning departments, and market reports. Missing an important issue can turn an apparently good opportunity into an expensive mistake.
 
-Important questions are often spread across different sources:
+## The app
 
-- Is the land priced reasonably compared with similar properties?
-- Does local zoning allow a single-family home, duplex, or other planned use?
-- Are the parcel's size, shape, slope, road access, and utilities suitable?
-- Are comparable homes selling nearby, and how long are they taking to sell?
-- Is there enough demand for the type of home being considered?
-- Could the expected land and construction costs make sense compared with local home values?
+The project is an interactive browser-based prototype with a modern black-and-white architectural interface.
 
-Researching these factors separately takes time. Missing an important issue can turn an apparently good opportunity into an expensive mistake.
+### [Launch Where to Build Next?](index.html)
 
-## The solution
+The app currently lets users:
 
-**Where to Build Next?** brings land discovery and early property evaluation into one place. The idea is to let a builder search for a lot, review the surrounding housing market, and rate the property's potential using consistent criteria.
+- Add a property with its name/address, location, asking price, lot size, and planned home type.
+- Rate six evaluation categories from 1 to 5.
+- Calculate a weighted score out of 100.
+- Save multiple property evaluations in the browser.
+- Search and compare saved properties.
+- Open a property report with its score breakdown and due-diligence checklist.
+- Edit or delete saved evaluations.
 
-The project includes an interactive concept demo:
+The six categories are land/site condition (20%), zoning/buildability (20%), housing demand (20%), comparable sales (20%), affordability (15%), and location/amenities (5%).
 
-### [Open the Land Opportunity Checker](index.html)
+## How to run it
 
-Enter a property's nickname, choose the type of home you are considering, and rate six factors from 1 to 5. The demo calculates a weighted score for:
+Open `index.html` in a modern browser, or enable GitHub Pages for this repository and open the published site. No build step or package installation is required.
 
-1. Land and site condition
-2. Zoning and buildability
-3. Local housing demand
-4. Comparable sales
-5. Affordability
-6. Location and amenities
+Saved evaluations are stored in the browser's local storage on the device where they were entered. They are not synced to an account or shared between devices.
 
-The result is intended to help users compare opportunities and identify what needs more research. The score is a starting point—not a guarantee that a property is buildable, profitable, or that a finished home will sell.
+## Project pages
 
-## Explore the project
-
-- [Interactive welcome page and land rating demo](index.html)
+- [Launch the app](index.html)
 - [Meet the app concept](app.html)
-- [How the lot score could work](scoring.html)
+- [Scoring framework](scoring.html)
 
-## Potential information sources
+## Future development
 
-A future version could combine properly licensed real-estate listing and market information with public or authorized local sources, such as county assessor records, parcel data, zoning maps, permit records, utility information, and environmental or hazard information. Providers such as Zillow, Redfin, and Realtor.com may be relevant, subject to their API availability, terms, and licensing requirements.
+A fuller version could add parcel search, maps, live listing information, zoning and permit lookups, comparable-sale analysis, and market-demand data. This would require reliable data providers, appropriate API access and licensing, backend storage, and location-specific validation. Sources such as Zillow, Redfin, or Realtor.com must only be integrated in ways permitted by their terms and licensing.
 
 ## Important limitations
 
-This repository is a concept and prototype, not a live property-search service. The rating demo uses values entered by the user; it does not connect to real listings, verify zoning, retrieve comparable sales, or calculate an actual resale forecast. A production version would need reliable, current data and appropriate permission to use it.
+This is a front-end prototype, not a live property-search or real-estate underwriting service. Users enter property information and ratings themselves; the app does not verify listings, zoning, parcel boundaries, utilities, comparable sales, construction costs, or resale forecasts. Scores are structured user assessments, not guarantees of buildability, profitability, or a future sale.
 
-Before purchasing land or building, users should independently verify zoning, title, surveys, access, utilities, environmental conditions, permits, construction costs, and financing with qualified professionals and local authorities.
+Before purchasing land or building, verify zoning, title, surveys, access, utilities, environmental and geotechnical conditions, permits, construction costs, and financing with qualified professionals and local authorities.
 
 ---
 
