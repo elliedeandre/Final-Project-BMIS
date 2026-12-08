@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Meet the App | Where to Build Next?</title>
+<style>
+:root{--navy:#17365d;--blue:#2867a8;--sky:#eaf4fc;--ink:#203247;--muted:#617386;--line:#dce7f0;--paper:#f7fafc;--green:#397b68}
+*{box-sizing:border-box}body{margin:0;font:16px/1.65 Inter,ui-sans-serif,system-ui,-apple-system,Segoe UI,sans-serif;color:var(--ink);background:var(--paper)}header{background:linear-gradient(120deg,#17365d,#2867a8);color:white;padding:22px max(6vw,24px)}nav{max-width:1100px;margin:auto;display:flex;justify-content:space-between;gap:18px;flex-wrap:wrap}nav a{color:#fff;text-decoration:none;margin-left:18px;font-weight:600}.wrap{max-width:1100px;margin:auto;padding:54px 24px}.eyebrow{text-transform:uppercase;letter-spacing:.14em;font-size:.75rem;font-weight:800;color:#8fc5ed}.hero{display:grid;grid-template-columns:1.1fr .9fr;gap:34px;align-items:center;color:white;padding:48px max(6vw,24px);background:linear-gradient(120deg,#17365d,#2867a8)}.hero h1{font-size:clamp(2.5rem,5vw,4.3rem);line-height:1.05;margin:12px 0}.hero p{font-size:1.12rem;color:#e4eff9;max-width:620px}.hero img{width:100%;max-width:500px}.button{display:inline-block;background:white;color:var(--navy);padding:11px 18px;border-radius:9px;text-decoration:none;font-weight:750;margin-top:12px}.section-title{font-size:2rem;color:var(--navy);line-height:1.2}.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}.card{background:white;border:1px solid var(--line);border-radius:16px;padding:22px;box-shadow:0 8px 24px #17365d0a}.card img{width:100%;height:145px;object-fit:contain;background:#f2f7fb;border-radius:10px;margin-bottom:12px}.step{color:var(--blue);font-weight:800;font-size:.8rem;letter-spacing:.1em}.muted{color:var(--muted)}.callout{border-left:4px solid var(--blue);background:var(--sky);padding:18px 22px;border-radius:0 12px 12px 0;margin:24px 0}.pill{display:inline-block;background:#e8f3f0;color:var(--green);padding:5px 10px;border-radius:30px;font-size:.8rem;font-weight:700}footer{border-top:1px solid var(--line);padding:25px;text-align:center;color:var(--muted)}@media(max-width:760px){.hero{grid-template-columns:1fr}.grid{grid-template-columns:1fr}.hero img{max-width:360px}}
+</style>
+</head>
+<body>
+<header><nav><strong>WHERE TO BUILD NEXT?</strong><div><a href="index.html">Project Home</a><a href="scoring.html">Scoring Model</a></div></nav></header>
+<section class="hero">
+<div><div class="eyebrow">A smarter starting point for builders</div><h1>Find the right land. Build with confidence.</h1><p>A concept for bringing land opportunities, neighborhood demand, comparable home sales, and early buildability research into one clear place.</p><a class="button" href="#how-it-works">Explore the app concept</a></div>
+<img src="banner.svg" alt="Illustration of a home, land parcel, and location marker">
+</section>
+<main class="wrap">
+<p class="pill">Product concept · Early research tool</p>
+<h2 class="section-title" id="how-it-works">How the app could work</h2>
+<p class="muted">The experience is designed around a simple question: is this a promising place to build, and what should I investigate before moving forward?</p>
+<div class="grid">
+<article class="card"><img src="good-finds.svg" alt="Illustration of a map with a highlighted land parcel"><div class="step">01 · DISCOVER</div><h3>Find promising opportunities</h3><p>Search by city, ZIP code, map area, or a specific parcel. Compare candidate lots using asking price, parcel size, and the surrounding market context.</p></article>
+<article class="card"><img src="app-screens.svg" alt="Illustration of a property research dashboard"><div class="step">02 · INVESTIGATE</div><h3>Open a lot report</h3><p>Bring together property details, nearby comparable sales, pricing patterns, days on market, and available zoning or parcel information.</p></article>
+<article class="card"><img src="everyday-homes.svg" alt="Illustration of different house types"><div class="step">03 · EVALUATE</div><h3>Assess the project fit</h3><p>Explore whether a single-family home, duplex, or another housing type appears consistent with local demand and site constraints.</p></article>
+</div>
+<h2 class="section-title" style="margin-top:52px">What a lot report might include</h2>
+<div class="grid">
+<article class="card"><h3>Property snapshot</h3><p class="muted">Asking price, parcel area, lot dimensions, address, ownership or assessor details where available, and links to original records.</p></article>
+<article class="card"><h3>Neighborhood signals</h3><p class="muted">Recent comparable sales, typical sale prices, time on market, inventory, and demand indicators for similar homes.</p></article>
+<article class="card"><h3>Buildability checklist</h3><p class="muted">Zoning, permitted uses, setbacks, access, utilities, easements, slope, flood or environmental flags, and permit research to complete.</p></article>
+</div>
+<div class="callout"><strong>Important limitation:</strong> This repository documents a concept and prototype, not a live property-search service. Any resale or marketability score would be an estimate—not a promise of a sale, profit, zoning approval, or construction feasibility. Verify all critical information with local authorities and qualified professionals.</div>
+<h2 class="section-title">Potential data inputs</h2>
+<p>With appropriate access and licensing, the app could combine real-estate listing and market information from providers such as Zillow, Redfin, or Realtor.com with public or authorized county assessor, parcel, zoning, permit, utility, and hazard information. Each source would need to be reviewed for API availability, terms of use, update frequency, geographic coverage, and permitted reuse.</p>
+</main>
+<footer>Where to Build Next? · Concept and prototype by Ellie DeAndre</footer>
+</body></html>
