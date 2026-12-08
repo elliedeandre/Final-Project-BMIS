@@ -1,71 +1,30 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Welcome</title>
-  <style>
-    * {
-      box-sizing: border-box;
-    }
-
-    body {
-      min-height: 100vh;
-      margin: 0;
-      display: flex;
-      flex-direction: column;
-      font-family: Arial, sans-serif;
-      color: #1f2937;
-      background: #f4f7fb;
-    }
-
-    main {
-      flex: 1;
-      display: grid;
-      place-items: center;
-      padding: 2rem;
-      text-align: center;
-    }
-
-    .welcome {
-      max-width: 620px;
-      padding: 3rem 2.5rem;
-      background: #ffffff;
-      border-radius: 16px;
-      box-shadow: 0 8px 28px rgba(31, 41, 55, 0.08);
-    }
-
-    h1 {
-      margin: 0 0 1rem;
-      color: #173b63;
-      font-size: clamp(2rem, 5vw, 3rem);
-    }
-
-    p {
-      margin: 0;
-      color: #526174;
-      font-size: 1.1rem;
-      line-height: 1.6;
-    }
-
-    footer {
-      padding: 1.25rem;
-      color: #64748b;
-      text-align: center;
-      font-size: 0.9rem;
-    }
-  </style>
-</head>
-<body>
-  <main>
-    <section class="welcome" aria-labelledby="welcome-heading">
-      <h1 id="welcome-heading">Welcome!</h1>
-      <p>Thanks for visiting. I'm glad you're here.</p>
-    </section>
-  </main>
-
-  <footer>
-    Created by Ellie DeAndre
-  </footer>
-</body>
-</html>
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Where to Build Next? | Welcome</title>
+<style>
+:root{--navy:#17365d;--blue:#2867a8;--pale:#edf5fc;--ink:#203247;--muted:#617386;--line:#dce7f0;--green:#397b68}
+*{box-sizing:border-box}body{margin:0;background:#f6f9fc;color:var(--ink);font:16px/1.6 Arial,sans-serif}header{background:linear-gradient(125deg,#17365d,#2867a8);color:#fff;padding:24px max(6vw,22px)}nav,.wrap{max-width:1050px;margin:auto}nav{display:flex;justify-content:space-between;align-items:center;gap:15px;flex-wrap:wrap}nav a{color:#fff;text-decoration:none;font-weight:bold}.hero{max-width:1050px;margin:45px auto 0;display:grid;grid-template-columns:1.2fr .8fr;gap:30px;align-items:center;padding:0 22px 52px}.eyebrow{font-size:.78rem;font-weight:bold;letter-spacing:.13em;color:#c5e2fa;text-transform:uppercase}.hero h1{font-size:clamp(2.6rem,6vw,4.5rem);line-height:1.04;margin:12px 0}.hero p{font-size:1.15rem;color:#e6f0f9}.art{background:#ffffff18;border:1px solid #ffffff40;border-radius:22px;padding:15px}.art svg{width:100%;height:auto}.wrap{padding:42px 22px}.tag{display:inline-block;background:#e6f2ee;color:#286b57;padding:5px 11px;border-radius:30px;font-size:.78rem;font-weight:bold}.heading{color:var(--navy);font-size:2rem;line-height:1.2;margin:12px 0}.muted{color:var(--muted)}.columns{display:grid;grid-template-columns:1fr 1fr;gap:16px}.panel,.criterion,.result{background:white;border:1px solid var(--line);border-radius:15px;padding:21px;box-shadow:0 7px 22px #17365d0a}.panel h3{color:var(--navy);margin-top:0}.panel ul{padding-left:20px}.fields,.criteria{display:grid;grid-template-columns:1fr 1fr;gap:13px}.field{display:flex;flex-direction:column;gap:6px}.field label,.criterion label{font-weight:bold;color:var(--navy)}input,select{width:100%;padding:11px;border:1px solid #cbd8e4;border-radius:9px;font:inherit;background:#fff;color:var(--ink)}.criterion input{padding:0;margin-top:12px;accent-color:var(--blue)}.criterion label{display:flex;justify-content:space-between;gap:8px}.weight{font-size:.8rem;color:var(--muted);font-weight:normal}.btn{background:var(--blue);color:white;border:0;padding:13px 20px;border-radius:9px;font-weight:bold;font-size:1rem;cursor:pointer;margin-top:18px}.btn:hover{background:var(--navy)}.result{margin-top:18px;display:grid;grid-template-columns:160px 1fr;gap:20px;align-items:center}.ring{width:145px;height:145px;border-radius:50%;display:grid;place-items:center;background:conic-gradient(var(--green) 0deg,#e5edf4 0deg);position:relative}.ring:before{content:"";position:absolute;inset:11px;background:white;border-radius:50%}.number{position:relative;text-align:center}.number strong{display:block;font-size:2.5rem;color:var(--navy);line-height:1}.number span{font-size:.8rem;color:var(--muted)}.result h3{margin:0;color:var(--navy)}.metrics{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:14px}.metric{background:var(--pale);padding:10px;border-radius:9px;text-align:center}.metric strong{display:block;color:var(--navy)}.metric span{font-size:.76rem;color:var(--muted)}.notice{background:#fff7e8;border-left:4px solid #d49b3f;padding:15px 18px;border-radius:0 9px 9px 0;margin-top:20px}.footer{text-align:center;padding:25px;color:var(--muted);border-top:1px solid var(--line)}@media(max-width:720px){.hero,.columns,.fields,.criteria,.result{grid-template-columns:1fr}.art{max-width:390px}.ring{margin:auto}}
+</style></head><body>
+<header><nav><strong>WHERE TO BUILD NEXT?</strong><a href="#rating">Try the land rating demo ↓</a></nav>
+<section class="hero"><div><div class="eyebrow">A smarter starting point for builders</div><h1>Find good land. Build with confidence.</h1><p>Finding the right land to build on is not just about price. This project helps builders compare a property's potential and rate the factors that could make it a good—or risky—place to build.</p></div>
+<div class="art" aria-hidden="true"><svg viewBox="0 0 420 270" xmlns="http://www.w3.org/2000/svg"><path d="M25 235h370" stroke="#d6e8f8" stroke-width="5" stroke-linecap="round"/><path d="M65 230l34-85 110-29 92 33 50 81" fill="#9cc4df"/><path d="M112 224v-93l78-59 82 59v93" fill="#fff" stroke="#17365d" stroke-width="7" stroke-linejoin="round"/><path d="M95 135l95-75 96 75" fill="none" stroke="#efc77d" stroke-width="13" stroke-linecap="round"/><rect x="145" y="157" width="38" height="67" fill="#b9d9ee"/><rect x="202" y="151" width="43" height="39" fill="#b9d9ee"/><path d="M321 42c-29 0-48 22-48 47 0 36 48 81 48 81s48-45 48-81c0-25-19-47-48-47z" fill="#efc77d"/><circle cx="321" cy="89" r="16" fill="#17365d"/></svg></div></section></header>
+<main class="wrap">
+<section><span class="tag">THE PROBLEM</span><h2 class="heading">A cheap lot is not always a good lot.</h2><p class="muted">Builders and contractors often have to search multiple places to figure out whether land is actually suitable for construction—and whether a new home in that area is likely to attract buyers. Missing zoning restrictions, utility issues, site conditions, or weak market demand can turn an exciting opportunity into an expensive mistake.</p>
+<div class="columns"><article class="panel"><h3>What should a builder know?</h3><ul><li>Is the asking price reasonable for the area?</li><li>Does zoning allow the planned house or duplex?</li><li>Are the lot size, shape, slope, access, and utilities suitable?</li><li>Are similar homes selling nearby, and how quickly?</li><li>Is there demand for the type of home being planned?</li></ul></article><article class="panel"><h3>The proposed solution</h3><p><strong>Where to Build Next?</strong> brings land opportunities and neighborhood research together. Users could search for a lot, review comparable home sales and local demand, check buildability factors, and rate the property's potential using a consistent scoring framework.</p><p><strong>The goal:</strong> help answer, “Is this a promising place to build, and what should I investigate before moving forward?”</p></article></div></section>
+<section id="rating" style="margin-top:50px"><span class="tag">INTERACTIVE PROJECT DEMO</span><h2 class="heading">Try rating a piece of land</h2><p class="muted">Enter a property nickname and rate each category from 1 (poor) to 5 (excellent). The weighted score helps organize your assessment. This demo uses only the ratings you enter; it does not look up or verify a real property.</p>
+<div class="panel"><div class="fields"><div class="field"><label for="place">Property location or nickname</label><input id="place" placeholder="Example: Pine Street lot"></div><div class="field"><label for="type">Planned home type</label><select id="type"><option>Single-family home</option><option>Duplex</option><option>Townhouse</option><option>Not sure yet</option></select></div></div>
+<div class="criteria" style="margin-top:15px">
+<div class="criterion"><label for="site">Land and site <span id="site-v">3/5</span></label><input id="site" type="range" min="1" max="5" value="3"><div class="weight">Lot shape, slope, access · 20%</div></div>
+<div class="criterion"><label for="zone">Zoning/buildability <span id="zone-v">3/5</span></label><input id="zone" type="range" min="1" max="5" value="3"><div class="weight">Allowed use, setbacks, utilities · 20%</div></div>
+<div class="criterion"><label for="demand">Housing demand <span id="demand-v">3/5</span></label><input id="demand" type="range" min="1" max="5" value="3"><div class="weight">Demand for planned home type · 20%</div></div>
+<div class="criterion"><label for="sales">Comparable sales <span id="sales-v">3/5</span></label><input id="sales" type="range" min="1" max="5" value="3"><div class="weight">Nearby sales and time on market · 20%</div></div>
+<div class="criterion"><label for="cost">Affordability <span id="cost-v">3/5</span></label><input id="cost" type="range" min="1" max="5" value="3"><div class="weight">Land and estimated project cost · 15%</div></div>
+<div class="criterion"><label for="location">Location/amenities <span id="location-v">3/5</span></label><input id="location" type="range" min="1" max="5" value="3"><div class="weight">Jobs, services, transportation · 5%</div></div></div>
+<button class="btn" id="rate">Calculate land rating</button>
+<div class="result" aria-live="polite"><div class="ring" id="ring"><div class="number"><strong id="score">—</strong><span>out of 100</span></div></div><div><h3 id="verdict">Your result will appear here</h3><p class="muted" id="summary">Adjust the ratings, then calculate your score.</p><div class="metrics" id="metrics"></div></div></div></div>
+<div class="notice"><strong>Important:</strong> This is a concept demonstration, not a real-estate appraisal, market forecast, or construction feasibility review. It does not guarantee that a property is buildable, profitable, or that a finished home will sell. Verify zoning, title, surveys, access, utilities, environmental conditions, permits, construction costs, and financing with qualified professionals and local authorities.</div>
+</section></main><footer class="footer">Where to Build Next? · Concept by Ellie DeAndre</footer>
+<script>
+const weights={site:20,zone:20,demand:20,sales:20,cost:15,location:5},labels={site:"Land/site",zone:"Zoning",demand:"Demand",sales:"Comparable sales",cost:"Affordability",location:"Location"};
+Object.keys(weights).forEach(id=>document.getElementById(id).addEventListener("input",e=>document.getElementById(id+"-v").textContent=e.target.value+"/5"));
+document.getElementById("rate").addEventListener("click",()=>{let total=0,values={};Object.keys(weights).forEach(id=>{values[id]=Number(document.getElementById(id).value);total+=values[id]/5*weights[id]});let score=Math.round(total);document.getElementById("score").textContent=score;document.getElementById("ring").style.background="conic-gradient(#397b68 "+score*3.6+"deg,#e5edf4 "+score*3.6+"deg)";let verdict,summary;if(score>=80){verdict="Promising based on your ratings";summary="Your inputs suggest this lot may be worth researching further. Verify all important details."}else if(score>=60){verdict="Potential, but investigate further";summary="Some factors look encouraging. Review weaker categories and confirm the facts."}else if(score>=40){verdict="Several concerns to resolve";summary="Research the lower-scoring areas carefully before proceeding."}else{verdict="Higher-risk based on your ratings";summary="Your inputs suggest significant concerns. Check whether these issues can be resolved."}let place=document.getElementById("place").value.trim();document.getElementById("verdict").textContent=verdict+(place?" — "+place:"");document.getElementById("summary").textContent=summary+" Planned home: "+document.getElementById("type").value+".";document.getElementById("metrics").innerHTML=Object.keys(weights).map(id=>'<div class="metric"><strong>'+values[id]+'/5</strong><span>'+labels[id]+'</span></div>').join("")});
+</script></body></html>
