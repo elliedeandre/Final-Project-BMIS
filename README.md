@@ -19,6 +19,8 @@ The app currently lets users:
 - Calculate a weighted score out of 100.
 - Save multiple property evaluations in the browser.
 - Search and compare saved properties.
+- Use the Growth Scout to add and rank candidate neighborhoods based on buyer/renter interest, transportation investment, jobs, development activity, relative affordability, and amenities.
+- Record a major infrastructure project, its status, research source, date checked, and notes for each area.
 - Open a property report with its score breakdown and due-diligence checklist.
 - Edit or delete saved evaluations.
 
@@ -52,7 +54,7 @@ Map information should be treated as an initial research aid, not a final determ
 
 Open `index.html` in a modern browser, or enable GitHub Pages for this repository and open the published site. No build step or package installation is required.
 
-Saved evaluations are stored in the browser's local storage on the device where they were entered. They are not synced to an account or shared between devices.
+Saved property evaluations and Growth Scout areas are stored in the browser's local storage on the device where they were entered. They are not synced to an account or shared between devices.
 
 ## Project pages
 
@@ -66,7 +68,7 @@ Beyond the planned Interactive Map, a fuller version could add parcel search, li
 
 ## Important limitations
 
-This is a front-end prototype, not a live property-search or real-estate underwriting service. Users enter property information and ratings themselves; the app does not verify listings, zoning, parcel boundaries, utilities, comparable sales, construction costs, or resale forecasts. Scores are structured user assessments, not guarantees of buildability, profitability, or a future sale.
+This is a front-end prototype, not a live property-search or real-estate underwriting service. Users enter property information, neighborhood candidates, and signal ratings themselves; the Growth Scout does not automatically discover hot markets or monitor freeway plans, news, listings, or market data. The app does not verify listings, zoning, parcel boundaries, utilities, comparable sales, construction costs, or resale forecasts. Scores are structured user assessments, not guarantees of buildability, profitability, or a future sale.
 
 Before purchasing land or building, verify zoning, title, surveys, access, utilities, environmental and geotechnical conditions, permits, construction costs, and financing with qualified professionals and local authorities.
 
