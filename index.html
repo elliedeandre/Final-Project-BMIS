@@ -19,6 +19,7 @@
 <nav class="sidebar-nav" aria-label="Main navigation">
 <button class="nav-btn active" data-page="dashboard"><span class="nav-icon">⌂</span>Overview</button>
 <button class="nav-btn" data-page="lots"><span class="nav-icon">▤</span>Saved properties</button>
+<button class="nav-btn" data-page="scout"><span class="nav-icon">⌖</span>Growth scout</button>
 <button class="nav-btn" data-page="add"><span class="nav-icon">＋</span>Evaluate a lot</button>
 <button class="nav-btn" data-page="method"><span class="nav-icon">◫</span>Scoring method</button>
 </nav>
@@ -39,6 +40,36 @@
 <div class="kicker">YOUR RESEARCH</div><h1 class="page-title">Saved properties.</h1><p class="intro">Keep your candidate lots together and compare their ratings in one place. Your entries are saved in this browser.</p>
 <div class="toolbar"><div class="search"><input id="lot-search" type="search" placeholder="Search by property or location…"></div><button class="btn" data-go="add">＋ ADD PROPERTY</button></div>
 <div id="all-lots" class="lot-grid"></div>
+</section>
+<section class="page" id="page-scout">
+<div class="kicker">MARKET RESEARCH / LOCATION DISCOVERY</div>
+<h1 class="page-title">Find the next growth pocket.</h1>
+<p class="intro">Compare neighborhoods using early signals of future demand: transportation investment, new jobs, development activity, affordability, and local amenities. Add areas you are researching and the scout will rank them for follow-up.</p>
+<div class="notice"><b>Research assistant, not a live market feed.</b> This version does not automatically monitor news, freeway projects, listings, or population data. Enter evidence you find from reliable sources; the score organizes your research and does not predict growth or guarantee a profitable build.</div>
+<div class="section-head"><div><h2>Add an area to scout</h2><p>Rate each signal from 1 (weak / concerning) to 5 (strong, supported by evidence).</p></div></div>
+<form class="form-panel" id="scout-form">
+<div class="form-grid">
+<div class="field"><label for="scout-area">Neighborhood / area *</label><input id="scout-area" required placeholder="e.g. North district / corridor"></div>
+<div class="field"><label for="scout-city">City / region *</label><input id="scout-city" required placeholder="City, State"></div>
+<div class="field"><label for="scout-project">Major project / growth signal</label><input id="scout-project" placeholder="e.g. planned freeway interchange"></div>
+<div class="field"><label for="scout-status">Infrastructure project status</label><select id="scout-status"><option value="Unknown / rumor">Unknown / rumor</option><option value="Proposed">Proposed</option><option value="Approved / funded">Approved / funded</option><option value="Under construction">Under construction</option><option value="Completed">Completed</option><option value="No known project">No known project</option></select></div>
+<div class="field"><label for="scout-source">Source / link</label><input id="scout-source" placeholder="Planning document, DOT page, news link…"></div>
+<div class="field"><label for="scout-checked">Date checked</label><input id="scout-checked" type="date"></div>
+<div class="field full"><label for="scout-notes">Research notes</label><textarea id="scout-notes" rows="2" placeholder="What evidence supports your ratings? Include project details, timelines, and concerns."></textarea></div>
+</div>
+<div class="ratings">
+<div class="rating-row"><label for="g-demand">Buyer / renter interest <span id="g-demand-value">3 / 5</span></label><input id="g-demand" type="range" min="1" max="5" value="3"><small>Search interest, population trends, absorption, time on market · 25%</small></div>
+<div class="rating-row"><label for="g-transport">Transportation investment <span id="g-transport-value">3 / 5</span></label><input id="g-transport" type="range" min="1" max="5" value="3"><small>Funded roads, freeway access, transit, interchange improvements · 20%</small></div>
+<div class="rating-row"><label for="g-jobs">Jobs & major investment <span id="g-jobs-value">3 / 5</span></label><input id="g-jobs" type="range" min="1" max="5" value="3"><small>Employers, campuses, hospitals, commercial investment · 20%</small></div>
+<div class="rating-row"><label for="g-development">Development activity <span id="g-development-value">3 / 5</span></label><input id="g-development" type="range" min="1" max="5" value="3"><small>Building permits, approved projects, public investment · 15%</small></div>
+<div class="rating-row"><label for="g-value">Relative affordability <span id="g-value-value">3 / 5</span></label><input id="g-value" type="range" min="1" max="5" value="3"><small>Land and home prices compared with nearby alternatives · 10%</small></div>
+<div class="rating-row"><label for="g-amenities">Amenities & connectivity <span id="g-amenities-value">3 / 5</span></label><input id="g-amenities" type="range" min="1" max="5" value="3"><small>Schools, services, retail, parks, utilities, access · 10%</small></div>
+</div>
+<div class="form-footer"><button type="reset" class="btn secondary" id="scout-reset">CLEAR</button><button class="btn" type="submit">ADD AREA TO SCOUT →</button></div>
+</form>
+<div class="section-head"><div><h2>Your growth watchlist</h2><p>Ranked by the evidence ratings you entered. Select an area to review its signals.</p></div><button class="btn secondary small" id="scout-clear-all" type="button">CLEAR WATCHLIST</button></div>
+<div id="scout-results" class="lot-grid"></div>
+<div class="detail-box" style="margin-top:16px"><h3>What to verify before calling an area “up and coming”</h3><ul class="plain-list"><li>Confirm whether a road or freeway project is only proposed, formally approved, funded, or actually under construction. Check the state DOT and metropolitan planning organization.</li><li>Look for measurable demand: population and household growth, permits, rents, sale prices, days on market, and comparable sales over time.</li><li>Check whether new jobs and investment are committed projects or just announcements.</li><li>Investigate downsides: traffic noise, pollution, flood risk, displacement, construction disruption, zoning limits, and whether the new access benefits the specific parcel.</li><li>Compare land prices with the growth story. A promising area can already be overpriced.</li></ul></div>
 </section>
 <section class="page" id="page-add">
 <div class="kicker">PROPERTY EVALUATION / INPUT</div><h1 class="page-title" id="form-title">Evaluate a new lot.</h1><p class="intro">Record the basic details, then rate each category using the information you have researched. You can edit the ratings as you learn more.</p>
@@ -80,7 +111,7 @@
 <div class="toast" id="toast" role="status"></div>
 <script>
 (function(){
-const STORAGE_KEY="whereToBuildNext.properties.v1";
+const STORAGE_KEY="whereToBuildNext.properties.v1";\nconst SCOUT_KEY="whereToBuildNext.growthAreas.v1";
 const categories=[
 {id:"site",name:"Land & site condition",weight:20,desc:"Lot shape, slope, access and site constraints"},
 {id:"zoning",name:"Zoning & buildability",weight:20,desc:"Allowed use, setbacks, utilities and approvals"},
@@ -89,7 +120,28 @@ const categories=[
 {id:"cost",name:"Affordability",weight:15,desc:"Land cost and estimated project economics"},
 {id:"location",name:"Location & amenities",weight:5,desc:"Access to jobs, services and transportation"}
 ];
-let properties=load(),activeId=null;
+let properties=load(),growthAreas=loadScout(),activeId=null;
+const growthSignals=[{id:"demand",label:"Buyer / renter interest",weight:25},{id:"transport",label:"Transportation investment",weight:20},{id:"jobs",label:"Jobs & major investment",weight:20},{id:"development",label:"Development activity",weight:15},{id:"value",label:"Relative affordability",weight:10},{id:"amenities",label:"Amenities & connectivity",weight:10}];
+function loadScout(){try{return JSON.parse(localStorage.getItem(SCOUT_KEY)||"[]")}catch(e){return[]}}
+function persistScout(){localStorage.setItem(SCOUT_KEY,JSON.stringify(growthAreas))}
+function growthScore(a){return Math.round(growthSignals.reduce((n,c)=>n+(Number(a.ratings[c.id]||3)/5)*c.weight,0))}
+function growthVerdict(n){if(n>=80)return"High-priority area to investigate";if(n>=65)return"Promising signals — validate the details";if(n>=50)return"Mixed signals — more research needed";return"Early-stage or weak evidence so far"}
+function renderScout(){
+ const host=document.getElementById("scout-results");
+ if(!growthAreas.length){host.innerHTML='<div class="empty" style="grid-column:1/-1"><strong>Your growth watchlist is empty.</strong>Add a neighborhood and rate the signals you have researched. The tool will rank your candidates here.</div>';return}
+ host.innerHTML=growthAreas.slice().sort((a,b)=>growthScore(b)-growthScore(a)).map(a=>{const n=growthScore(a);return '<article class="lot-card"><div class="lot-card-top"><div><h3>'+esc(a.area)+'</h3><div class="lot-location">'+esc(a.city)+'</div></div><div class="score-chip">'+n+'<small>/100</small></div></div><p style="font-size:12px;color:#555;margin:14px 0 4px"><b>'+growthVerdict(n)+'</b></p><div class="lot-meta"><span>Infrastructure: '+esc(a.status)+'</span><span>Checked: '+esc(a.checked||"Not dated")+'</span></div><p style="font-size:12px;color:#666;margin:12px 0 0">'+(a.project?'<b>Signal:</b> '+esc(a.project):"No major project entered")+'</p><div class="lot-actions"><button class="btn small" data-scout-detail="'+a.id+'">VIEW SIGNALS</button><button class="btn secondary small" data-scout-delete="'+a.id+'">REMOVE</button></div><div id="scout-detail-'+a.id+'" class="hidden" style="border-top:1px solid var(--line);margin-top:14px;padding-top:12px"><div style="font-size:12px;color:#555">'+growthSignals.map(c=>'<p style="margin:7px 0">'+c.label+': <b>'+a.ratings[c.id]+'/5</b> · '+c.weight+'%</p>').join("")+'</div><p style="font-size:12px;color:#555">'+esc(a.notes||"No research notes entered.")+'</p>'+(a.source?'<p style="font-size:12px"><a href="'+esc(a.source)+'" target="_blank" rel="noopener">Open research source ↗</a></p>':"")+'</div></article>'}).join("");
+}
+document.getElementById("scout-form").addEventListener("submit",e=>{
+ e.preventDefault();
+ const area=document.getElementById("scout-area").value.trim(),city=document.getElementById("scout-city").value.trim();
+ if(!area||!city)return;
+ const a={id:String(Date.now()),area,city,project:document.getElementById("scout-project").value.trim(),status:document.getElementById("scout-status").value,source:document.getElementById("scout-source").value.trim(),checked:document.getElementById("scout-checked").value,notes:document.getElementById("scout-notes").value.trim(),ratings:Object.fromEntries(growthSignals.map(c=>[c.id,Number(document.getElementById("g-"+c.id).value)]))};
+ growthAreas.push(a);persistScout();e.target.reset();growthSignals.forEach(c=>{document.getElementById("g-"+c.id).value=3;document.getElementById("g-"+c.id+"-value").textContent="3 / 5"});renderScout();notify("Area added to growth watchlist");
+});
+growthSignals.forEach(c=>document.getElementById("g-"+c.id).addEventListener("input",e=>document.getElementById("g-"+c.id+"-value").textContent=e.target.value+" / 5"));
+document.getElementById("scout-clear-all").addEventListener("click",()=>{if(!growthAreas.length)return;if(!confirm("Clear every area in your growth watchlist?"))return;growthAreas=[];persistScout();renderScout();notify("Watchlist cleared")});
+document.getElementById("scout-results").addEventListener("click",e=>{const detail=e.target.closest("[data-scout-detail]");const del=e.target.closest("[data-scout-delete]");if(detail){const el=document.getElementById("scout-detail-"+detail.dataset.scoutDetail);el.classList.toggle("hidden");detail.textContent=el.classList.contains("hidden")?"VIEW SIGNALS":"HIDE SIGNALS"}if(del){growthAreas=growthAreas.filter(a=>a.id!==del.dataset.scoutDelete);persistScout();renderScout();notify("Area removed")}});
+
 function load(){try{return JSON.parse(localStorage.getItem(STORAGE_KEY)||"[]")}catch(e){return[]}}
 function persist(){localStorage.setItem(STORAGE_KEY,JSON.stringify(properties))}
 function score(p){return Math.round(categories.reduce((sum,c)=>sum+(Number(p.ratings[c.id]||3)/5)*c.weight,0))}
@@ -97,7 +149,7 @@ function verdict(n){if(n>=80)return"Strong potential based on your ratings";if(n
 function money(n){return n?new Intl.NumberFormat("en-US",{style:"currency",currency:"USD",maximumFractionDigits:0}).format(n):"Not entered"}
 function esc(s){return String(s||"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
 function notify(s){const t=document.getElementById("toast");t.textContent=s;t.classList.add("show");setTimeout(()=>t.classList.remove("show"),2200)}
-function go(page){document.querySelectorAll(".page").forEach(p=>p.classList.remove("active"));document.getElementById("page-"+page).classList.add("active");document.querySelectorAll(".nav-btn").forEach(b=>b.classList.toggle("active",b.dataset.page===page));const names={dashboard:"OVERVIEW",lots:"SAVED PROPERTIES",add:"EVALUATE A LOT",detail:"PROPERTY REPORT",method:"SCORING METHOD"};document.getElementById("crumb").textContent="WORKSPACE / "+names[page];window.scrollTo(0,0);if(page==="dashboard"||page==="lots")render()}
+function go(page){document.querySelectorAll(".page").forEach(p=>p.classList.remove("active"));document.getElementById("page-"+page).classList.add("active");document.querySelectorAll(".nav-btn").forEach(b=>b.classList.toggle("active",b.dataset.page===page));const names={dashboard:"OVERVIEW",lots:"SAVED PROPERTIES",scout:"GROWTH SCOUT",add:"EVALUATE A LOT",detail:"PROPERTY REPORT",method:"SCORING METHOD"};document.getElementById("crumb").textContent="WORKSPACE / "+names[page];window.scrollTo(0,0);if(page==="dashboard"||page==="lots")render();if(page==="scout")renderScout()}
 document.querySelectorAll("[data-page]").forEach(b=>b.addEventListener("click",()=>go(b.dataset.page)));
 document.querySelectorAll("[data-go]").forEach(b=>b.addEventListener("click",()=>{if(b.dataset.go==="add")resetForm();go(b.dataset.go)}));
 function card(p){const n=score(p);return '<article class="lot-card"><div class="lot-card-top"><div><h3>'+esc(p.name)+'</h3><div class="lot-location">'+esc(p.location||"Location not entered")+'</div></div><div class="score-chip">'+n+'<small>/100</small></div></div><div class="lot-meta"><span>'+esc(p.type)+'</span><span>'+money(p.price)+'</span><span>'+esc(p.size||"Size n/a")+'</span></div><div class="lot-actions"><button class="btn small" data-detail="'+p.id+'">OPEN REPORT →</button><button class="btn secondary small" data-edit="'+p.id+'">EDIT</button></div></article>'}
