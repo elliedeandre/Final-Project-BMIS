@@ -20,6 +20,8 @@ The app currently lets users:
 - Save multiple property evaluations in the browser.
 - Search and compare saved properties.
 - Use the Growth Scout to add and rank candidate neighborhoods based on buyer/renter interest, transportation investment, jobs, development activity, relative affordability, and amenities.
+- Start a nationwide location-research brief or narrow the search to a specific city, region, ZIP code, or address with a selectable radius.
+- Choose the intended project type for location research: duplex, single-family house, apartment building, townhouse, condo, mixed-use building, or a custom project.
 - Record a major infrastructure project, its status, research source, date checked, and notes for each area.
 - Open a property report with its score breakdown and due-diligence checklist.
 - Edit or delete saved evaluations.
@@ -68,7 +70,7 @@ Beyond the planned Interactive Map, a fuller version could add parcel search, li
 
 ## Important limitations
 
-This is a front-end prototype, not a live property-search or real-estate underwriting service. Users enter property information, neighborhood candidates, and signal ratings themselves; the Growth Scout does not automatically discover hot markets or monitor freeway plans, news, listings, or market data. The app does not verify listings, zoning, parcel boundaries, utilities, comparable sales, construction costs, or resale forecasts. Scores are structured user assessments, not guarantees of buildability, profitability, or a future sale.
+The nationwide / specific-location search controls currently collect the search scope, location, radius, and intended building type and generate a research brief. They do not yet query live listings, GPS, news, zoning, migration, or government databases, and they do not return verified parcel recommendations. Spokane-area research can eventually draw on public city and county GIS, zoning, and planning sources, while other locations will need their own authoritative local datasets.\n\nThis is a front-end prototype, not a live property-search or real-estate underwriting service. Users enter property information, neighborhood candidates, and signal ratings themselves; the Growth Scout does not automatically discover hot markets or monitor freeway plans, news, listings, or market data. The app does not verify listings, zoning, parcel boundaries, utilities, comparable sales, construction costs, or resale forecasts. Scores are structured user assessments, not guarantees of buildability, profitability, or a future sale.
 
 Before purchasing land or building, verify zoning, title, surveys, access, utilities, environmental and geotechnical conditions, permits, construction costs, and financing with qualified professionals and local authorities.
 
