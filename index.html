@@ -45,6 +45,21 @@
 <div class="kicker">MARKET RESEARCH / LOCATION DISCOVERY</div>
 <h1 class="page-title">Find the next growth pocket.</h1>
 <p class="intro">Compare neighborhoods using early signals of future demand: transportation investment, new jobs, development activity, affordability, and local amenities. Add areas you are researching and the scout will rank them for follow-up.</p>
+<div class="form-panel" style="margin-top:22px;margin-bottom:18px">
+<div class="kicker">LOCATION INTELLIGENCE / SEARCH</div>
+<h2 style="font-size:22px;font-weight:500;letter-spacing:-.03em;margin:8px 0">Where should we look?</h2>
+<p style="font-size:13px;color:#666;margin:0 0 16px">Start with a nationwide scan, or narrow the research to a city, region, ZIP code, or address.</p>
+<form id="location-search-form">
+<div class="form-grid">
+<div class="field"><label for="search-scope">Search scope</label><select id="search-scope"><option value="nationwide">Nationwide — explore the U.S.</option><option value="specific">Specific location — narrow the search</option></select></div>
+<div class="field"><label for="search-location">City, region, ZIP, or address</label><input id="search-location" placeholder="e.g. Spokane–Coeur d’Alene, WA / ID" disabled></div>
+<div class="field"><label for="search-build-type">What are you planning to build?</label><select id="search-build-type"><option>Duplex</option><option>Single-family house</option><option>Apartment building</option><option>Townhouse</option><option>Condo</option><option>Mixed-use building</option><option>Other / custom project</option></select></div>
+<div class="field"><label for="search-radius">Local search radius</label><select id="search-radius"><option value="5">5 miles</option><option value="10">10 miles</option><option value="25" selected>25 miles</option><option value="50">50 miles</option><option value="100">100 miles</option></select><small>Used for specific-location searches.</small></div>
+</div>
+<div class="form-footer"><button class="btn" type="submit">BUILD MY LOCATION RESEARCH BRIEF →</button></div>
+</form>
+<div id="location-search-result" class="notice hidden" aria-live="polite"></div>
+</div>
 <div class="notice"><b>Research assistant, not a live market feed.</b> This version does not automatically monitor news, freeway projects, listings, or population data. Enter evidence you find from reliable sources; the score organizes your research and does not predict growth or guarantee a profitable build.</div>
 <div class="section-head"><div><h2>Add an area to scout</h2><p>Rate each signal from 1 (weak / concerning) to 5 (strong, supported by evidence).</p></div></div>
 <form class="form-panel" id="scout-form">
@@ -123,6 +138,9 @@ const categories=[
 ];
 let properties=load(),growthAreas=loadScout(),activeId=null;
 const growthSignals=[{id:"demand",label:"Buyer / renter interest",weight:25},{id:"transport",label:"Transportation investment",weight:20},{id:"jobs",label:"Jobs & major investment",weight:20},{id:"development",label:"Development activity",weight:15},{id:"value",label:"Relative affordability",weight:10},{id:"amenities",label:"Amenities & connectivity",weight:10}];
+const scopeSelect=document.getElementById("search-scope"),locationInput=document.getElementById("search-location");
+scopeSelect.addEventListener("change",()=>{const local=scopeSelect.value==="specific";locationInput.disabled=!local;locationInput.required=local;if(!local)locationInput.value=""});
+document.getElementById("location-search-form").addEventListener("submit",e=>{e.preventDefault();const scope=scopeSelect.value,place=locationInput.value.trim(),build=document.getElementById("search-build-type").value,radius=document.getElementById("search-radius").value;if(scope==="specific"&&!place){locationInput.focus();return}const target=scope==="nationwide"?"Nationwide U.S. market scan":place+" · "+radius+"-mile radius";const box=document.getElementById("location-search-result");box.classList.remove("hidden");box.innerHTML="<b>Research brief prepared</b><br>Search: "+esc(target)+"<br>Planned project: "+esc(build)+"<br><br><b>What the full research engine should compare:</b> population and migration trends, housing demand for this building type, land and comparable-sale context, zoning and parcel constraints, nearby amenities, employers, permits, and proposed or funded transportation projects.<br><br><span style='color:#777'>This is currently a search-criteria prototype. It has not queried live property listings, GPS, news, or government databases, and it is not making verified parcel recommendations yet.</span>";box.scrollIntoView({behavior:"smooth",block:"nearest"})});
 function loadScout(){try{return JSON.parse(localStorage.getItem(SCOUT_KEY)||"[]")}catch(e){return[]}}
 function persistScout(){localStorage.setItem(SCOUT_KEY,JSON.stringify(growthAreas))}
 function growthScore(a){return Math.round(growthSignals.reduce((n,c)=>n+(Number(a.ratings[c.id]||3)/5)*c.weight,0))}
