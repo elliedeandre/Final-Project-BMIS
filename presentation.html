@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#f7f7f5">
+<title>Project Presentation — Where to Build Next?</title>
+<style>
+:root{--ink:#242528;--muted:#696b70;--paper:#f7f7f5;--rust:#b9512e;--line:#d8d8d4;--white:#fff}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.5 Inter,Arial,sans-serif}
+a{color:inherit}.wrap{max-width:1440px;margin:auto;padding:clamp(28px,5vw,76px)}.top{display:flex;justify-content:space-between;align-items:end;gap:20px;border-bottom:3px solid var(--ink);padding-bottom:18px}.name{font-size:clamp(44px,6vw,82px);font-weight:800;letter-spacing:-.065em;line-height:.95}.course{font-size:clamp(15px,2vw,25px);font-weight:700;color:var(--muted);text-align:right}.intro-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:clamp(28px,5vw,76px);align-items:center;margin-top:clamp(38px,6vw,62px)}.problem{display:grid;gap:26px}.statement{border-left:8px solid var(--rust);padding:4px 0 4px 24px}.statement h2{font-size:clamp(17px,2vw,24px);color:var(--rust);margin:0 0 4px}.statement p{font-size:clamp(21px,3vw,39px);line-height:1.3;font-style:italic;color:var(--muted);margin:0;max-width:760px}.cards{display:grid;gap:22px}.card{display:block;text-decoration:none;border-radius:22px;padding:clamp(24px,3vw,40px);min-height:220px;transition:transform .18s ease,box-shadow .18s ease}.card:hover{transform:translateY(-3px);box-shadow:0 14px 32px #0002}.card.solution{background:var(--rust);color:#fff}.card.takeaways{background:#292a2e;color:#fff}.eyebrow{font-size:16px;font-weight:700;opacity:.82}.card h2{font-size:clamp(34px,4vw,54px);letter-spacing:-.045em;line-height:1.05;margin:10px 0}.card p{font-size:clamp(16px,2vw,22px);line-height:1.4;margin:12px 0 0;max-width:470px}.arrow{font-size:.85em}.hint{font-size:12px;color:var(--muted);margin-top:24px}.slide{display:none;min-height:70vh;padding-top:clamp(30px,5vw,65px)}.slide.active{display:block}.slide-head{display:flex;justify-content:space-between;align-items:center;gap:20px;border-bottom:2px solid var(--ink);padding-bottom:18px}.slide-head h1{font-size:clamp(34px,5vw,60px);letter-spacing:-.055em;margin:0}.back{border:1px solid var(--ink);padding:10px 14px;text-decoration:none;font-weight:700;font-size:12px}.takeaway-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:34px}.takeaway{background:#fff;border:1px solid var(--line);padding:24px;min-height:205px}.takeaway .num{font-size:12px;color:var(--rust);font-weight:800;letter-spacing:.12em}.takeaway h2{font-size:24px;line-height:1.15;margin:12px 0}.takeaway p{color:var(--muted);margin:0}.closing{margin-top:24px;padding:24px;background:#ecece8;border-left:6px solid var(--rust);font-size:18px}.foot{display:flex;justify-content:space-between;gap:20px;color:var(--muted);font-size:11px;margin-top:38px;padding-top:16px;border-top:1px solid var(--line)}
+@media(max-width:800px){.intro-grid{grid-template-columns:1fr}.cards{grid-template-columns:1fr 1fr}.card{min-height:200px}.takeaway-grid{grid-template-columns:1fr}.top{align-items:start;flex-direction:column}.course{text-align:left}}
+@media(max-width:560px){.wrap{padding:24px 18px}.cards{grid-template-columns:1fr}.card{min-height:175px}.slide-head{align-items:start;flex-direction:column}.foot{flex-direction:column}}
+@media print{body{background:#fff}.wrap{max-width:none}.slide{display:block!important;page-break-before:always;min-height:auto}.slide#landing{page-break-before:auto}.card{box-shadow:none}}
+</style>
+</head>
+<body>
+<main class="wrap">
+<section class="slide active" id="landing">
+<header class="top"><div class="name">Ellie DeAndre</div><div class="course">BMIS 235 · Final Project</div></header>
+<div class="intro-grid">
+<div class="problem">
+<article class="statement"><h2>The problem</h2><p>Finding a promising place to build takes scattered research, local knowledge, and a lot of manual comparison.</p></article>
+<article class="statement"><h2>How I found it</h2><p>Comparing land, zoning, housing demand, affordability, and growth signals showed how difficult it is to evaluate opportunities in one place.</p></article>
+<article class="statement"><h2>What “fixed” looks like</h2><p>A clearer starting point to compare locations and lots, understand the evidence, and identify what still needs verification.</p></article>
+</div>
+<div class="cards">
+<a class="card solution" href="index.html"><div class="eyebrow">CARD 1</div><h2>The solution <span class="arrow">→</span></h2><p>Open Where to Build Next? Explore a nationwide market scan, narrow a search by location and building type, and evaluate a property.</p></a>
+<a class="card takeaways" href="#takeaways" data-slide="takeaways"><div class="eyebrow">CARD 2</div><h2>Takeaways <span class="arrow">→</span></h2><p>What I learned, the biggest lesson, and the hardest part of building the project.</p></a>
+</div>
+</div>
+<p class="hint">PRESENTATION FLOW · Introduce the problem → open the solution and demonstrate the site → return and share takeaways.</p>
+<footer class="foot"><span>WHERE TO BUILD NEXT? / LAND INTELLIGENCE</span><span>BMIS 235 · TWO-MINUTE PROJECT PRESENTATION</span></footer>
+</section>
+<section class="slide" id="takeaways">
+<header class="slide-head"><h1>Takeaways</h1><a class="back" href="#landing" data-slide="landing">← BACK TO OPENING SLIDE</a></header>
+<div class="takeaway-grid">
+<article class="takeaway"><div class="num">01 / WHAT I LEARNED</div><h2>Good decisions need organized evidence.</h2><p>A single score can make comparisons easier, but the details behind it matter. Zoning, site conditions, demand, and costs each need their own research.</p></article>
+<article class="takeaway"><div class="num">02 / BIGGEST LESSON</div><h2>A useful tool should be honest about its limits.</h2><p>The project helped me distinguish between a working prototype, broad market indicators, and verified parcel-level facts. A promising area is not automatically a buildable lot.</p></article>
+<article class="takeaway"><div class="num">03 / HARDEST PART</div><h2>Connecting the idea to reliable data.</h2><p>Designing the workflow was only part of the challenge. Real market data needs secure connections, careful interpretation, and local verification before it can support a recommendation.</p></article>
+</div>
+<div class="closing"><b>What comes next:</b> deploy the secure data service, add parcel and zoning sources for more locations, and validate each building type against local rules and real project costs.</div>
+<footer class="foot"><span>WHERE TO BUILD NEXT? / LAND INTELLIGENCE</span><span><a href="index.html">RETURN TO THE LIVE TOOL ↗</a></span></footer>
+</section>
+</main>
+<script>
+(function(){
+function show(id){document.querySelectorAll(".slide").forEach(s=>s.classList.toggle("active",s.id===id));history.replaceState(null,"","#"+id);window.scrollTo(0,0)}
+document.querySelectorAll("[data-slide]").forEach(a=>a.addEventListener("click",e=>{e.preventDefault();show(a.dataset.slide)}));
+if(location.hash==="#takeaways")show("takeaways");
+document.addEventListener("keydown",e=>{if(e.key==="Escape")show("landing");if(e.key==="ArrowRight"&&document.getElementById("landing").classList.contains("active"))show("takeaways");if(e.key==="ArrowLeft"&&document.getElementById("takeaways").classList.contains("active"))show("landing")});
+})();
+</script>
+</body></html>
