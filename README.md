@@ -30,7 +30,7 @@ The six categories are land/site condition (20%), zoning/buildability (20%), hou
 
 ## Live market-data connector (first release)
 
-The Opportunity Finder uses a server-side Census ACS connector in `functions/api/market-snapshot.js` and links users to public listing and due-diligence sources.
+The Opportunity Finder requests public Census ACS data directly from the browser and links users to public listing and due-diligence sources. This avoids relying on a separately routed Pages Function for the market scan.
 
 - **Nationwide mode:** compares U.S. counties using 2020 and 2024 ACS 5-year population estimates, then returns the 15 highest percentage-growth counties among counties with at least 50,000 residents.
 - **Specific-location mode (initial coverage):** compares Spokane County, WA and Kootenai County, ID for Spokane–Coeur d’Alene searches.
