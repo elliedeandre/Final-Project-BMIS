@@ -20,7 +20,7 @@ async function fetchACS(year, apiKey, geography) {
   url.searchParams.set("for", geography === "all" ? "county:*" : `county:${geography.county}`);
   if (geography !== "all") url.searchParams.set("in", `state:${geography.state}`);
   else url.searchParams.set("in", "state:*");
-  url.searchParams.set("key", apiKey);
+  if (apiKey) url.searchParams.set("key", apiKey);
 
   const response = await fetch(url.toString());
   if (!response.ok) throw new Error(`Census API request failed (${response.status})`);
@@ -59,12 +59,6 @@ function compare(currentRows, oldRows) {
 }
 
 export async function onRequestGet({ request, env }) {
-  if (!env.CENSUS_API_KEY) {
-    return json({
-      error: "The secure Census API key is not configured. Add CENSUS_API_KEY to the Cloudflare Pages environment variables."
-    }, 503);
-  }
-
   const url = new URL(request.url);
   const scope = url.searchParams.get("scope") || "nationwide";
   const location = (url.searchParams.get("location") || "").toLowerCase();
