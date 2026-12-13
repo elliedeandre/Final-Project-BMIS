@@ -142,58 +142,21 @@ const scopeSelect=document.getElementById("search-scope"),locationInput=document
 scopeSelect.addEventListener("change",()=>{const local=scopeSelect.value==="specific";locationInput.disabled=!local;locationInput.required=local;if(!local)locationInput.value=""});
 function fmtNum(v){return Number(v).toLocaleString("en-US")}
 function fmtPct(v){return (v>=0?"+":"")+Number(v).toFixed(1)+"%"}
-async function fetchPublicACS(year, geography){
- const url=new URL("https://api.census.gov/data/"+year+"/acs/acs5");
- url.searchParams.set("get","NAME,B01003_001E,B25003_001E,B25003_003E");
- if(geography==="all"){
-  url.searchParams.set("for","county:*");
-  url.searchParams.set("in","state:*");
- }else{
-  url.searchParams.set("for","county:"+geography.county);
-  url.searchParams.set("in","state:"+geography.state);
- }
- const response=await fetch(url.toString(),{headers:{Accept:"application/json"}});
- if(!response.ok)throw new Error("The Census API returned HTTP "+response.status+".");
- const rows=await response.json();
- if(!Array.isArray(rows)||rows.length<2)throw new Error("The Census API returned no county data.");
- const headers=rows[0];
- return rows.slice(1).map(row=>{
-  const item=Object.fromEntries(headers.map((key,index)=>[key,row[index]]));
-  return {id:(item.state||"")+(item.county||""),name:item.NAME,population:Number(item.B01003_001E),occupied:Number(item.B25003_001E),renters:Number(item.B25003_003E)};
- });
-}
-function comparePublicACS(currentRows,oldRows){
- const oldById=new Map(oldRows.map(row=>[row.id,row]));
- return currentRows.map(current=>{
-  const old=oldById.get(current.id);
-  if(!old||!Number.isFinite(current.population)||!Number.isFinite(old.population)||old.population<=0)return null;
-  return {name:current.name,population2024:current.population,population2020:old.population,populationChangePct:((current.population-old.population)/old.population)*100,occupied2024:current.occupied,renterSharePct:current.occupied>0?(current.renters/current.occupied)*100:0};
- }).filter(Boolean);
-}
 async function runMarketScan(scope,place,build,radius){
- const box=document.getElementById("location-search-result");box.classList.remove("hidden");box.innerHTML="<b>Requesting public Census data…</b><br><span style='color:#777'>Connecting directly to the U.S. Census Bureau.</span>";
+ const box=document.getElementById("location-search-result");box.classList.remove("hidden");box.innerHTML="<b>Requesting Census market data…</b><br><span style='color:#777'>Connecting through the website’s secure data service.</span>";
  try{
-  let oldRows,currentRows;
-  if(scope==="specific"){
-   if(!/(spokane|coeur|cda|kootenai|post falls|hayden|liberty lake)/i.test(place)){
-    throw new Error("The first local data search supports Spokane County, WA and Kootenai County, ID. Nationwide scans are available for other areas.");
-   }
-   const counties=[{state:"53",county:"063"},{state:"16",county:"055"}];
-   [oldRows,currentRows]=await Promise.all([
-    Promise.all(counties.map(c=>fetchPublicACS(2020,c))).then(a=>a.flat()),
-    Promise.all(counties.map(c=>fetchPublicACS(2024,c))).then(a=>a.flat())
-   ]);
-  }else{
-   [oldRows,currentRows]=await Promise.all([fetchPublicACS(2020,"all"),fetchPublicACS(2024,"all")]);
-  }
-  let results=comparePublicACS(currentRows,oldRows);
-  if(scope!=="specific")results=results.filter(row=>row.population2024>=50000).sort((a,b)=>b.populationChangePct-a.populationChangePct).slice(0,15);
-  const rows=results.map(d=>'<article class="lot-card"><div class="lot-card-top"><div><h3>'+esc(d.name)+'</h3><div class="lot-location">U.S. Census ACS 5-year estimates · county level</div></div><div class="score-chip">'+fmtPct(d.populationChangePct)+'<small>POP. CHANGE</small></div></div><div class="lot-meta"><span>2024 population: '+fmtNum(d.population2024)+'</span><span>Renter-occupied: '+Number(d.renterSharePct).toFixed(1)+'%</span><span>Occupied homes: '+fmtNum(d.occupied2024)+'</span></div><p style="font-size:12px;color:#555;margin:12px 0 0">Population change compares 2020 and 2024 ACS 5-year estimates. These are county-level indicators, not a forecast for '+esc(build.toLowerCase())+'.</p></article>').join("");
+  const params=new URLSearchParams({scope,location:place,build,radius});
+  const response=await fetch("/api/market-snapshot?"+params.toString(),{headers:{Accept:"application/json"}});
+  const contentType=response.headers.get("content-type")||"";
+  if(!contentType.includes("application/json"))throw new Error("The market-data service is not deployed correctly. The site returned a webpage instead of data.");
+  const payload=await response.json();
+  if(!response.ok)throw new Error(payload.error||"The Census market-data request failed.");
+  const rows=(payload.results||[]).map(d=>'<article class="lot-card"><div class="lot-card-top"><div><h3>'+esc(d.name)+'</h3><div class="lot-location">U.S. Census ACS 5-year estimates · county level</div></div><div class="score-chip">'+fmtPct(d.populationChangePct)+'<small>POP. CHANGE</small></div></div><div class="lot-meta"><span>2024 population: '+fmtNum(d.population2024)+'</span><span>Renter-occupied: '+Number(d.renterSharePct).toFixed(1)+'%</span><span>Occupied homes: '+fmtNum(d.occupied2024)+'</span></div><p style="font-size:12px;color:#555;margin:12px 0 0">Population change compares 2020 and 2024 ACS 5-year estimates. These county-level indicators are not a forecast for '+esc(build.toLowerCase())+'.</p></article>').join("");
   const listingQuery=encodeURIComponent((place||"United States")+" "+build+" land for sale");
   const placeQuery=encodeURIComponent("grocery stores schools parks near "+(place||"United States"));
-  const links='<div class="detail-layout" style="margin-top:16px"><div class="detail-box"><h3>Find actual properties</h3><p style="font-size:12px;color:#666">Open public listing searches to review current land listings, photos, asking prices, and agent details on the source website.</p><p><a target="_blank" rel="noopener" href="https://www.google.com/search?q='+listingQuery+'+site%3Azillow.com">Search Zillow listings ↗</a></p><p><a target="_blank" rel="noopener" href="https://www.google.com/search?q='+listingQuery+'+site%3Arealtor.com">Search Realtor.com listings ↗</a></p><p><a target="_blank" rel="noopener" href="https://www.google.com/search?q='+listingQuery+'+land+for+sale">Search public web listings ↗</a></p><small style="color:#777">Listings, photos, availability, and terms remain on each provider site. No listing content is copied into this app.</small></div><div class="detail-box"><h3>Investigate the location</h3><p><a target="_blank" rel="noopener" href="https://www.google.com/maps/search/'+placeQuery+'">Nearby schools, groceries & parks ↗</a></p><p><a target="_blank" rel="noopener" href="https://www.google.com/search?q='+encodeURIComponent((place||"United States")+" county parcel zoning GIS map")+'">County parcel & zoning maps ↗</a></p><p><a target="_blank" rel="noopener" href="https://www.google.com/search?q='+encodeURIComponent((place||"United States")+" transportation improvement program freeway projects")+'">Road & freeway projects ↗</a></p><p><a target="_blank" rel="noopener" href="https://www.irs.gov/statistics/soi-tax-stats-migration-data">IRS migration data ↗</a> · <a target="_blank" rel="noopener" href="https://www.census.gov/data/tables/time-series/demo/geographic-mobility/county-to-county-migration-2016-2020.html">Census migration flows ↗</a></p></div></div>';
-  box.innerHTML="<b>"+(scope==="specific"?"Spokane–Coeur d’Alene regional market snapshot":"Nationwide county growth signals")+"</b><br>Project type: "+esc(build)+" · "+(scope==="specific"?"Requested radius: "+radius+" miles. Census estimates are county-level and do not filter to this radius.":"Top 15 counties by percentage population change, limited to counties with at least 50,000 residents.")+"<div class='lot-grid' style='margin-top:14px'>"+rows+"</div>"+links+"<div class='notice'><b>Important:</b> Population change and renter share are broad signals, not proof of demand or buildability. Public listing searches are external links, not verified inventory. Confirm parcel boundaries, zoning, allowed dwelling count, setbacks, access, utilities, flood/environmental constraints, permits, comparable sales, and project costs.</div><p style='font-size:10px;color:#777'>Source: U.S. Census Bureau, American Community Survey 5-year API, 2020 and 2024. Values are estimates. <a href='https://www.census.gov/programs-surveys/acs/data/data-via-api.html' target='_blank' rel='noopener'>ACS API documentation</a>.</p>";
- }catch(err){box.innerHTML="<b>Market data is not available right now.</b><br>"+esc(err.message)+"<br><br>The app did not receive valid public Census data. Listing and local research links require direct verification; the app will not invent property results."}
+  const links='<div class="detail-layout" style="margin-top:16px"><div class="detail-box"><h3>Find actual properties</h3><p style="font-size:12px;color:#666">Open public listing searches to review current listings, photos, prices, and agent details on the source website.</p><p><a target="_blank" rel="noopener" href="https://www.google.com/search?q='+listingQuery+'+site%3Azillow.com">Search Zillow listings ↗</a></p><p><a target="_blank" rel="noopener" href="https://www.google.com/search?q='+listingQuery+'+site%3Arealtor.com">Search Realtor.com listings ↗</a></p><p><a target="_blank" rel="noopener" href="https://www.google.com/search?q='+listingQuery+'+land+for+sale">Search public web listings ↗</a></p><small style="color:#777">Listings and photos remain on each provider site. No listing content is copied into this app.</small></div><div class="detail-box"><h3>Investigate the location</h3><p><a target="_blank" rel="noopener" href="https://www.google.com/maps/search/'+placeQuery+'">Nearby schools, groceries & parks ↗</a></p><p><a target="_blank" rel="noopener" href="https://www.google.com/search?q='+encodeURIComponent((place||"United States")+" county parcel zoning GIS map")+'">County parcel & zoning maps ↗</a></p><p><a target="_blank" rel="noopener" href="https://www.google.com/search?q='+encodeURIComponent((place||"United States")+" transportation improvement program freeway projects")+'">Road & freeway projects ↗</a></p><p><a target="_blank" rel="noopener" href="https://www.irs.gov/statistics/soi-tax-stats-migration-data">IRS migration data ↗</a> · <a target="_blank" rel="noopener" href="https://www.census.gov/data/tables/time-series/demo/geographic-mobility/county-to-county-migration-2016-2020.html">Census migration flows ↗</a></p></div></div>';
+  box.innerHTML="<b>"+esc(payload.title||"Market snapshot")+"</b><br>Project type: "+esc(build)+" · "+esc(payload.geographyNote||"County-level estimates.")+"<div class='lot-grid' style='margin-top:14px'>"+(rows||"<p>No comparable county results were returned.</p>")+"</div>"+links+"<div class='notice'><b>Important:</b> Population change and renter share are broad signals, not proof of demand or buildability. Listing searches are external links, not verified inventory. Confirm parcel boundaries, zoning, allowed dwelling count, setbacks, access, utilities, flood/environmental constraints, permits, comparable sales, and project costs.</div><p style='font-size:10px;color:#777'>Source: U.S. Census Bureau, American Community Survey 5-year API, 2020 and 2024. Values are estimates. <a href='https://www.census.gov/programs-surveys/acs/data/data-via-api.html' target='_blank' rel='noopener'>ACS API documentation</a>.</p>";
+ }catch(err){box.innerHTML="<b>Market data is not available right now.</b><br>"+esc(err.message)+"<br><br>The listing and local research links require direct verification. The app will not invent property results."}
  box.scrollIntoView({behavior:"smooth",block:"nearest"});
 }
 document.getElementById("location-search-form").addEventListener("submit",e=>{e.preventDefault();const scope=scopeSelect.value,place=locationInput.value.trim(),build=document.getElementById("search-build-type").value,radius=document.getElementById("search-radius").value;if(scope==="specific"&&!place){locationInput.focus();return}runMarketScan(scope,place,build,radius)});
