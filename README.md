@@ -20,7 +20,7 @@ The app currently lets users:
 - Save multiple property evaluations in the browser.
 - Search and compare saved properties.
 - Use the Growth Scout to add and rank candidate neighborhoods based on buyer/renter interest, transportation investment, jobs, development activity, relative affordability, and amenities.
-- Start a nationwide location-research brief or narrow the search to a specific city, region, ZIP code, or address with a selectable radius.
+- Use the Opportunity Finder for a nationwide market scan or a Spokane–Coeur d’Alene regional search, with a selected building type and radius shown as context.
 - Choose the intended project type for location research: duplex, single-family house, apartment building, townhouse, condo, mixed-use building, or a custom project.
 - Record a major infrastructure project, its status, research source, date checked, and notes for each area.
 - Open a property report with its score breakdown and due-diligence checklist.
@@ -30,11 +30,14 @@ The six categories are land/site condition (20%), zoning/buildability (20%), hou
 
 ## Live market-data connector (first release)
 
-The Growth Scout now has a server-side Census ACS connector in `functions/api/market-snapshot.js`.
+The Opportunity Finder uses a server-side Census ACS connector in `functions/api/market-snapshot.js` and links users to public listing and due-diligence sources.
 
 - **Nationwide mode:** compares U.S. counties using 2020 and 2024 ACS 5-year population estimates, then returns the 15 highest percentage-growth counties among counties with at least 50,000 residents.
 - **Specific-location mode (initial coverage):** compares Spokane County, WA and Kootenai County, ID for Spokane–Coeur d’Alene searches.
-- **Building type:** is included in the research request and shown as context. This first dataset does not yet estimate demand or zoning suitability separately for duplexes, houses, apartments, or other building types.
+- **Building type:** is included in the search context. The Census data does not estimate demand or zoning suitability separately for duplexes, houses, apartments, or other building types.
+- **Public listing discovery:** the finder creates Google search links for Zillow, Realtor.com, and broader public land-listing results. Users open the original provider pages to see current photos, prices, availability, and listing details. The app does not scrape, store, or republish listing content or photos.
+- **Public due diligence:** location-specific search links help users find county parcel/zoning GIS, nearby groceries/schools/parks, and transportation improvement projects. IRS and Census migration-data sources are linked for population movement research. These are research links, not automated parcel-level determinations.
+- **Coverage and radius:** the first local data connector still supports Spokane County, WA and Kootenai County, ID only. The radius is recorded for context but is not applied as a geographic filter.
 - **Housing context:** includes occupied housing and renter share. These are descriptive indicators, not a forecast of rentability or resale.
 - **Geographic limits:** ACS results are county-level. A selected radius is recorded but does not filter the Census geography. This connector does not identify vacant lots or recommend specific parcels.
 
@@ -42,12 +45,12 @@ The Growth Scout now has a server-side Census ACS connector in `functions/api/ma
 
 The API function runs on **Cloudflare Pages**, not GitHub Pages. To enable it:
 
-1. Request a free Census API key from the [U.S. Census Bureau API key page](https://api.census.gov/data/key_signup.html).
+1. A Census API key is optional for this low-volume prototype. If you have one, it can be stored as a Cloudflare Pages environment variable named `CENSUS_API_KEY`.
 2. Create a Cloudflare Pages project connected to this GitHub repository. Use the repository root as the project root, leave the build command blank, and set the output directory to the repository root (usually `/` or `.`, depending on the Cloudflare setup screen).
-3. In Cloudflare Pages project settings, add `CENSUS_API_KEY` as an environment variable. Keep it server-side; do not put the key in `index.html`.
+3. If configured, keep `CENSUS_API_KEY` server-side; do not put the key in `index.html`.
 4. Redeploy. The browser calls `/api/market-snapshot`, and the Pages Function queries the Census API.
 
-If the app is opened through GitHub Pages or directly as a local file, the server-side endpoint will not run. The app displays a setup message rather than fabricating data.
+If the app is opened through GitHub Pages or directly as a local file, the server-side endpoint will not run. The finder displays an availability message rather than fabricating data.
 
 ### Data sources and next integrations
 
