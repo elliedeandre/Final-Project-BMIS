@@ -14,7 +14,7 @@ function json(data, status = 200) {
   });
 }
 
-async function fetchACS(year, geography) {
+async function fetchACS(year, geography, apiKey) {
   const url = new URL("https://api.census.gov/data/" + year + "/acs/acs5");
   url.searchParams.set("get", FIELDS);
   if (geography === "all") {
@@ -24,9 +24,17 @@ async function fetchACS(year, geography) {
     url.searchParams.set("for", "county:" + geography.county);
     url.searchParams.set("in", "state:" + geography.state);
   }
+  if (!apiKey) throw new Error("A free U.S. Census API key is required. Add CENSUS_API_KEY in Cloudflare Pages Settings → Variables and Secrets.");
+  url.searchParams.set("key", apiKey);
   const response = await fetch(url.toString());
+  const responseText = await response.text();
+  let rows;
+  try { rows = JSON.parse(responseText); }
+  catch (_) {
+    const reason = response.url && response.url.includes("missing_key") ? "The Census Bureau says the API key is missing." : response.url && response.url.includes("invalid_key") ? "The Census Bureau says the API key is invalid." : "The Census Bureau returned a non-JSON response (HTTP " + response.status + ").";
+    throw new Error(reason + " Check the CENSUS_API_KEY secret in Cloudflare.");
+  }
   if (!response.ok) throw new Error("Census API request failed (" + response.status + ").");
-  const rows = await response.json();
   if (!Array.isArray(rows) || rows.length < 2) throw new Error("Census API returned no county records.");
   const headers = rows[0];
   return rows.slice(1).map(row => {
@@ -67,8 +75,8 @@ async function marketSnapshot(url) {
       return json({ error: "The initial local search supports Spokane County, WA and Kootenai County, ID." }, 400);
     }
     const [oldGroups, currentGroups] = await Promise.all([
-      Promise.all(LOCAL_COUNTIES.map(c => fetchACS(2020, c))),
-      Promise.all(LOCAL_COUNTIES.map(c => fetchACS(2024, c)))
+      Promise.all(LOCAL_COUNTIES.map(c => fetchACS(2020, c, env.CENSUS_API_KEY))),
+      Promise.all(LOCAL_COUNTIES.map(c => fetchACS(2024, c, env.CENSUS_API_KEY)))
     ]);
     return json({
       title: "Spokane–Coeur d’Alene regional market snapshot",
