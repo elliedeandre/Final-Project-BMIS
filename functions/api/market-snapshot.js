@@ -20,7 +20,8 @@ async function fetchACS(year, apiKey, geography) {
   url.searchParams.set("for", geography === "all" ? "county:*" : `county:${geography.county}`);
   if (geography !== "all") url.searchParams.set("in", `state:${geography.state}`);
   else url.searchParams.set("in", "state:*");
-  if (apiKey) url.searchParams.set("key", apiKey);
+  if (!apiKey) throw new Error("The Census API key is missing. Add CENSUS_API_KEY in Cloudflare Pages → Settings → Variables and Secrets.");
+  url.searchParams.set("key", apiKey);
 
   const response = await fetch(url.toString());
   if (!response.ok) throw new Error(`Census API request failed (${response.status})`);
