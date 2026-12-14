@@ -101,9 +101,125 @@ async function marketSnapshot(url, env) {
   });
 }
 
+
+const PROPERTY_SOURCES = {
+  spokane: {
+    parcel: "https://gismo.spokanecounty.org/arcgis/rest/services/OpenData/Property/MapServer/2",
+    zoning: "https://gismo.spokanecounty.org/arcgis/rest/services/OpenData/Planning/MapServer/0"
+  },
+  kootenai: {
+    parcel: "https://map.kcgov.us/arcgis/rest/services/ASSR_Dynamic_Layers_gisapp2022/MapServer/9",
+    zoning: "https://map.kcgov.us/arcgis/rest/services/ASSR_Dynamic_Layers_gisapp2022/MapServer/28"
+  }
+};
+
+async function fetchPropertyJson(url) {
+  const response = await fetch(url.toString(), { headers: { accept: "application/json" } });
+  const raw = await response.text();
+  let data;
+  try { data = JSON.parse(raw); }
+  catch (_) { throw new Error("A public geocoder or county GIS service returned an unexpected response (HTTP " + response.status + ")."); }
+  if (!response.ok || data.error) throw new Error(data.error && data.error.message ? data.error.message : "A public property-data source returned HTTP " + response.status + ".");
+  return data;
+}
+
+async function censusGeocode(address) {
+  const url = new URL("https://geocoding.geo.census.gov/geocoder/geographies/onelineaddress");
+  url.searchParams.set("address", address);
+  url.searchParams.set("benchmark", "Public_AR_Current");
+  url.searchParams.set("vintage", "Current_Current");
+  url.searchParams.set("format", "json");
+  const data = await fetchPropertyJson(url);
+  const match = data.result && data.result.addressMatches && data.result.addressMatches[0];
+  if (!match || !match.coordinates || !match.geographies) return null;
+  const county = (match.geographies.Counties || [])[0];
+  return {
+    x: Number(match.coordinates.x),
+    y: Number(match.coordinates.y),
+    matchedAddress: match.matchedAddress,
+    countyName: county && county.NAME || "",
+    countyFips: county && county.COUNTY || "",
+    stateFips: county && county.STATE || ""
+  };
+}
+
+async function countyPointQuery(layerUrl, point) {
+  const url = new URL(layerUrl + "/query");
+  url.searchParams.set("f", "json");
+  url.searchParams.set("where", "1=1");
+  url.searchParams.set("geometry", JSON.stringify({ x: point.x, y: point.y, spatialReference: { wkid: 4326 } }));
+  url.searchParams.set("geometryType", "esriGeometryPoint");
+  url.searchParams.set("inSR", "4326");
+  url.searchParams.set("spatialRel", "esriSpatialRelIntersects");
+  url.searchParams.set("outFields", "*");
+  url.searchParams.set("returnGeometry", "false");
+  url.searchParams.set("resultRecordCount", "1");
+  const data = await fetchPropertyJson(url);
+  return data.features && data.features[0] && data.features[0].attributes || null;
+}
+
+function pickField(obj, keys) {
+  if (!obj) return null;
+  for (const key of keys) if (obj[key] !== null && obj[key] !== undefined && obj[key] !== "") return obj[key];
+  return null;
+}
+
+async function propertyResearch(url) {
+  const address = (url.searchParams.get("address") || "").trim();
+  if (address.length < 6 || address.length > 250) return json({ error: "Enter a complete street address to research." }, 400);
+  const point = await censusGeocode(address);
+  if (!point) return json({ error: "The Census address matcher could not locate that address. Check the street number, street name, city, and ZIP code." }, 404);
+  let countyKey = null;
+  if (point.stateFips === "53" && point.countyFips === "063") countyKey = "spokane";
+  if (point.stateFips === "16" && point.countyFips === "055") countyKey = "kootenai";
+  if (!countyKey) return json({ error: "This address geocoded to " + (point.countyName || "a different county") + ". This version supports Spokane County, WA and Kootenai County, ID only.", matchedAddress: point.matchedAddress }, 422);
+  const source = PROPERTY_SOURCES[countyKey];
+  const parcel = await countyPointQuery(source.parcel, point);
+  let zoning = null;
+  try { zoning = await countyPointQuery(source.zoning, point); } catch (_) { zoning = null; }
+  if (!parcel) return json({
+    matchedAddress: point.matchedAddress, county: point.countyName, countyKey,
+    parcelFound: false, zoningFound: Boolean(zoning), parcel: null, zoning: zoning || null,
+    sources: { address: "U.S. Census Geocoder", parcel: source.parcel, zoning: source.zoning },
+    note: "Address located, but the county parcel layer did not return a parcel at that point. Verify the parcel directly with the county."
+  });
+  const details = countyKey === "kootenai" ? {
+    parcelId: pickField(parcel, ["PIN", "PID", "Serial"]),
+    situsAddress: pickField(parcel, ["Loc_Addr", "Addr1"]),
+    city: pickField(parcel, ["Loc_City", "City"]),
+    acreage: pickField(parcel, ["Acres"]),
+    assessedValue: pickField(parcel, ["Net_Val", "Ex_Value", "Gross_Val"]),
+    parcelZoning: pickField(parcel, ["ZONING"])
+  } : {
+    parcelId: pickField(parcel, ["PID_NUM", "PARCEL", "ParcelID", "PIN"]),
+    situsAddress: pickField(parcel, ["site_address", "FULLADDR", "SITE_ADDRESS"]),
+    city: pickField(parcel, ["CITY", "City"]),
+    acreage: pickField(parcel, ["acreage", "ACREAGE", "Acres"]),
+    assessedValue: pickField(parcel, ["AssessedValue", "TOTAL_VALUE", "TotalValue"]),
+    parcelZoning: pickField(parcel, ["ZONING", "ZONECLASS", "ZONEDESC"])
+  };
+  return json({
+    matchedAddress: point.matchedAddress, county: point.countyName, countyKey,
+    parcelFound: true, zoningFound: Boolean(zoning || details.parcelZoning), parcel: details,
+    zoning: zoning ? {
+      code: pickField(zoning, ["ZONECLASS", "ZONING", "ZONE", "ZONING_CODE", "ZoneCode"]),
+      description: pickField(zoning, ["ZONEDESC", "ZONE_DESC", "DESCRIPTION", "ZoneLabel"])
+    } : null,
+    sources: { address: "U.S. Census Geocoder", parcel: source.parcel, zoning: source.zoning },
+    note: "County GIS records are informational. Confirm parcel identity, zoning, assessed values, allowed uses, and development requirements with the county before making a purchase or design decision."
+  });
+}
+
 export default {
   async fetch(request, env) {
     const url = new URL(request.url);
+    if (url.pathname === "/api/property-research" && request.method === "GET") {
+      try {
+        return await propertyResearch(url);
+      } catch (error) {
+        return json({ error: error && error.message ? error.message : "Unable to retrieve county property records." }, 502);
+      }
+    }
     if (url.pathname === "/api/market-snapshot" && request.method === "GET") {
       try {
         return await marketSnapshot(url, env);
