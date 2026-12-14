@@ -28,7 +28,7 @@ The six categories are land/site condition (20%), zoning/buildability (20%), hou
 
 ## Live market-data connector (first release)
 
-The Opportunity Finder calls a same-origin Cloudflare Pages Worker (`_worker.js`), which retrieves public Census ACS data server-side and returns JSON to the browser. This avoids browser cross-origin restrictions and does not require a Census API key.
+The Opportunity Finder calls a same-origin Cloudflare Pages Worker (`_worker.js`), which retrieves public Census ACS data server-side and returns JSON to the browser. This avoids browser cross-origin restrictions. A Census API key is optional for this low-volume prototype; if configured, it is read only on the server.
 
 - **Nationwide mode:** compares U.S. counties using 2020 and 2024 ACS 5-year population estimates, then returns the 15 highest percentage-growth counties among counties with at least 50,000 residents.
 - **Specific-location mode (initial coverage):** compares Spokane County, WA and Kootenai County, ID for Spokane–Coeur d’Alene searches.
@@ -43,7 +43,7 @@ The Opportunity Finder calls a same-origin Cloudflare Pages Worker (`_worker.js`
 
 The API function runs on **Cloudflare Pages**, not GitHub Pages. To enable it:
 
-1. A Census API key is optional for this low-volume prototype. If you have one, it can be stored as a Cloudflare Pages environment variable named `CENSUS_API_KEY`.
+1. A Census API key is optional. If you have one, it can be stored as a Cloudflare Pages environment variable named `CENSUS_API_KEY` to increase the API request allowance.
 2. Create a Cloudflare Pages project connected to this GitHub repository. Use the repository root as the project root, leave the build command blank, and set the output directory to the repository root (usually `/` or `.`, depending on the Cloudflare setup screen).
 3. If configured, keep `CENSUS_API_KEY` server-side; do not put the key in `index.html`.
 4. Redeploy. The browser calls `/api/market-snapshot`, and the Pages Function queries the Census API.
@@ -103,7 +103,7 @@ Beyond the planned Interactive Map, a fuller version could add parcel search, li
 
 ## Important limitations
 
-The first live market-data connector queries Census ACS county-level population and housing estimates through a server-side Cloudflare Pages Function. It requires a Census API key configured as a server-side environment variable. It does not query live property listings, GPS, news, parcel availability, or parcel-level zoning, and it does not return verified parcel recommendations.\n\nThis is a front-end prototype, not a live property-search or real-estate underwriting service. Users enter property information themselves; property scores are structured user assessments, not guarantees of buildability, profitability, or a future sale. The app does not verify listings, zoning, parcel boundaries, utilities, comparable sales, construction costs, or resale forecasts. Scores are structured user assessments, not guarantees of buildability, profitability, or a future sale.
+The first live market-data connector queries Census ACS county-level population and housing estimates through a server-side Cloudflare Pages Worker. A Census API key is optional for low-volume requests. It does not query live property listings, GPS, news, parcel availability, or parcel-level zoning, and it does not return verified parcel recommendations.\n\nThis is a front-end prototype, not a live property-search or real-estate underwriting service. Users enter property information themselves; property scores are structured user assessments, not guarantees of buildability, profitability, or a future sale. The app does not verify listings, zoning, parcel boundaries, utilities, comparable sales, construction costs, or resale forecasts. Scores are structured user assessments, not guarantees of buildability, profitability, or a future sale.
 
 Before purchasing land or building, verify zoning, title, surveys, access, utilities, environmental and geotechnical conditions, permits, construction costs, and financing with qualified professionals and local authorities.
 
