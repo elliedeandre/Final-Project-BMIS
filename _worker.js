@@ -104,7 +104,7 @@ async function marketSnapshot(url, env) {
 
 const PROPERTY_SOURCES = {
   spokane: {
-    parcel: "https://gismo.spokanecounty.org/arcgis/rest/services/Assessor/Parcels/MapServer/0",
+    parcel: "https://gismo.spokanecounty.org/arcgis/rest/services/ISDSDE/LandCapacityAnalysis/MapServer/0",
     zoning: "https://gismo.spokanecounty.org/arcgis/rest/services/BPPublic/CommonLayersBPPublic/MapServer/17"
   },
   kootenai: {
@@ -182,11 +182,12 @@ function lotFitScore(acres, buildType){
 function buildAutomaticEvaluation(parcel,market,buildType,zoning){
  const components=[];
  const fit=lotFitScore(parcel&&parcel.acreage,buildType);
- if(fit!==null)components.push({id:"lot",label:"Lot-size fit",score:Math.round(fit),weight:60,detail:"Broad early-screening acreage range for "+(buildType||"the selected build type")+"; not a zoning or engineering determination."});
- if(market&&Number.isFinite(market.populationChangePct))components.push({id:"market",label:"County population momentum",score:clamp(Math.round(50+market.populationChangePct*8)),weight:40,detail:"County population changed "+market.populationChangePct.toFixed(1)+"% between 2020 and 2024 ACS 5-year estimates."});
+ if(fit!==null)components.push({id:"lot",label:"Lot-size fit",score:Math.round(fit),weight:50,detail:"Broad early-screening acreage range for "+(buildType||"the selected build type")+"; not a zoning or engineering determination."});
+ if(market&&Number.isFinite(market.populationChangePct))components.push({id:"market",label:"County population momentum",score:clamp(Math.round(50+market.populationChangePct*8)),weight:30,detail:"County population changed "+market.populationChangePct.toFixed(1)+"% between 2020 and 2024 ACS 5-year estimates."});
+ if(parcel&&parcel.vacantLand!==null&&parcel.vacantLand!==undefined){const vacant=String(parcel.vacantLand).toUpperCase();components.push({id:"vacant",label:"Vacant-land status",score:["Y","YES","1","TRUE"].includes(vacant)?100:50,weight:20,detail:["Y","YES","1","TRUE"].includes(vacant)?"County assessor marks this parcel as vacant land.":"County assessor does not mark this parcel as vacant; confirm existing improvements and intended redevelopment."});}
  const weight=components.reduce((s,c)=>s+c.weight,0);
  const score=weight?Math.round(components.reduce((s,c)=>s+c.score*c.weight,0)/weight):null;
- return {score,components,buildType:buildType||"Unspecified",zoningStatus:zoning&&zoning.code?"Zoning record found; permitted use not interpreted":"Zoning not verified",confidence:components.length===2?"Moderate":"Limited",limitations:["Lot-size ranges are screening assumptions, not code minimums or proof a project fits.","Population growth is county-wide and does not prove demand at this address.","Zoning compatibility, setbacks, utilities, access, slope, hazards, comparable sales and construction costs are not yet scored."]};
+ return {score,components,buildType:buildType||"Unspecified",zoningStatus:(zoning&&(zoning.code||typeof zoning==="string"))?"Zoning record found; permitted use not interpreted":"Zoning not verified",confidence:components.length>=2?"Moderate":"Limited",limitations:["Lot-size ranges are screening assumptions, not code minimums or proof a project fits.","Population growth is county-wide and does not prove demand at this address.","Zoning compatibility, setbacks, utilities, access, slope, hazards, comparable sales and construction costs are not yet scored."]};
 }
 async function propertyResearch(url, env) {
   const address = (url.searchParams.get("address") || "").trim();
@@ -227,6 +228,10 @@ async function propertyResearch(url, env) {
     city: pickField(parcel, ["site_city", "CITY", "City"]),
     acreage: pickField(parcel, ["acreage", "ACREAGE", "Acres"]),
     assessedValue: pickField(parcel, ["assessed_amt", "AssessedValue", "TOTAL_VALUE", "TotalValue"]),
+    landValue: pickField(parcel, ["land_value"]),
+    vacantLand: pickField(parcel, ["vacant_land_flag"]),
+    propertyUse: pickField(parcel, ["prop_use_desc"]),
+    soilId: pickField(parcel, ["soil_id"]),
     parcelZoning: pickField(parcel, ["ZONING", "ZONECLASS", "ZONEDESC"])
   };
   const evaluation=buildAutomaticEvaluation(details,market,buildType,zoning||details.parcelZoning);
