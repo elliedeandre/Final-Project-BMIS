@@ -65,7 +65,7 @@ function compare(currentRows, oldRows) {
   }).filter(Boolean);
 }
 
-async function marketSnapshot(url) {
+async function marketSnapshot(url, env) {
   const scope = url.searchParams.get("scope") || "nationwide";
   const location = (url.searchParams.get("location") || "").toLowerCase();
   const build = url.searchParams.get("build") || "Unspecified project";
@@ -87,7 +87,7 @@ async function marketSnapshot(url) {
       results: compare(currentGroups.flat(), oldGroups.flat())
     });
   }
-  const [oldRows, currentRows] = await Promise.all([fetchACS(2020, "all"), fetchACS(2024, "all")]);
+  const [oldRows, currentRows] = await Promise.all([fetchACS(2020, "all", env.CENSUS_API_KEY), fetchACS(2024, "all", env.CENSUS_API_KEY)]);
   const results = compare(currentRows, oldRows)
     .filter(row => row.population2024 >= 50000)
     .sort((a, b) => b.populationChangePct - a.populationChangePct)
@@ -106,7 +106,7 @@ export default {
     const url = new URL(request.url);
     if (url.pathname === "/api/market-snapshot" && request.method === "GET") {
       try {
-        return await marketSnapshot(url);
+        return await marketSnapshot(url, env);
       } catch (error) {
         return json({ error: error && error.message ? error.message : "Unable to retrieve Census data." }, 502);
       }
