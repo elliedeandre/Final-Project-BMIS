@@ -24,9 +24,8 @@ async function fetchACS(year, geography, apiKey) {
     url.searchParams.set("for", "county:" + geography.county);
     url.searchParams.set("in", "state:" + geography.state);
   }
-  // Census API keys are optional for low-volume public-data requests.
-  // Add a key when available to increase the API request allowance.
-  if (apiKey) url.searchParams.set("key", apiKey);
+  if (!apiKey) throw new Error("The Census API key is missing. Add CENSUS_API_KEY in Cloudflare Pages → Settings → Variables and Secrets.");
+  url.searchParams.set("key", apiKey);
   const response = await fetch(url.toString());
   const responseText = await response.text();
   let rows;
