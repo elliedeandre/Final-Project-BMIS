@@ -104,8 +104,8 @@ async function marketSnapshot(url, env) {
 
 const PROPERTY_SOURCES = {
   spokane: {
-    parcel: "https://gismo.spokanecounty.org/arcgis/rest/services/OpenData/Property/MapServer/2",
-    zoning: "https://gismo.spokanecounty.org/arcgis/rest/services/OpenData/Planning/MapServer/0"
+    parcel: "https://gismo.spokanecounty.org/arcgis/rest/services/Assessor/Parcels/MapServer/0",
+    zoning: "https://gismo.spokanecounty.org/arcgis/rest/services/BPPublic/CommonLayersBPPublic/MapServer/17"
   },
   kootenai: {
     parcel: "https://map.kcgov.us/arcgis/rest/services/ASSR_Dynamic_Layers_gisapp2022/MapServer/9",
@@ -154,6 +154,8 @@ async function countyPointQuery(layerUrl, point) {
   url.searchParams.set("outFields", "*");
   url.searchParams.set("returnGeometry", "false");
   url.searchParams.set("resultRecordCount", "1");
+  url.searchParams.set("distance", "30");
+  url.searchParams.set("units", "esriSRUnit_Meter");
   const data = await fetchPropertyJson(url);
   return data.features && data.features[0] && data.features[0].attributes || null;
 }
@@ -164,9 +166,33 @@ function pickField(obj, keys) {
   return null;
 }
 
-async function propertyResearch(url) {
+function clamp(n,min=0,max=100){return Math.max(min,Math.min(max,n));}
+function lotFitScore(acres, buildType){
+ const a=Number(acres); if(!Number.isFinite(a)||a<=0)return null;
+ const t=(buildType||"").toLowerCase(); let low=.15,ideal=.25,high=.75;
+ if(t.includes("duplex")){low=.15;ideal=.25;high=.6;}
+ else if(t.includes("town")){low=.2;ideal=.4;high=1.25;}
+ else if(t.includes("multi")){low=.5;ideal=1;high=3;}
+ else if(t.includes("single")){low=.1;ideal=.2;high=.75;}
+ if(a<low)return clamp(35+(a/low)*30);
+ if(a<=ideal)return clamp(65+(a-low)/(ideal-low)*35);
+ if(a<=high)return 100;
+ return clamp(100-(a-high)*5);
+}
+function buildAutomaticEvaluation(parcel,market,buildType,zoning){
+ const components=[];
+ const fit=lotFitScore(parcel&&parcel.acreage,buildType);
+ if(fit!==null)components.push({id:"lot",label:"Lot-size fit",score:Math.round(fit),weight:60,detail:"Broad early-screening acreage range for "+(buildType||"the selected build type")+"; not a zoning or engineering determination."});
+ if(market&&Number.isFinite(market.populationChangePct))components.push({id:"market",label:"County population momentum",score:clamp(Math.round(50+market.populationChangePct*8)),weight:40,detail:"County population changed "+market.populationChangePct.toFixed(1)+"% between 2020 and 2024 ACS 5-year estimates."});
+ const weight=components.reduce((s,c)=>s+c.weight,0);
+ const score=weight?Math.round(components.reduce((s,c)=>s+c.score*c.weight,0)/weight):null;
+ return {score,components,buildType:buildType||"Unspecified",zoningStatus:zoning&&zoning.code?"Zoning record found; permitted use not interpreted":"Zoning not verified",confidence:components.length===2?"Moderate":"Limited",limitations:["Lot-size ranges are screening assumptions, not code minimums or proof a project fits.","Population growth is county-wide and does not prove demand at this address.","Zoning compatibility, setbacks, utilities, access, slope, hazards, comparable sales and construction costs are not yet scored."]};
+}
+async function propertyResearch(url, env) {
   const address = (url.searchParams.get("address") || "").trim();
   if (address.length < 6 || address.length > 250) return json({ error: "Enter a complete street address to research." }, 400);
+  const buildType=url.searchParams.get("buildType")||"Undecided";
+  const askingPrice=Number(url.searchParams.get("askingPrice")||0)||null;
   const point = await censusGeocode(address);
   if (!point) return json({ error: "The Census address matcher could not locate that address. Check the street number, street name, city, and ZIP code." }, 404);
   let countyKey = null;
@@ -177,12 +203,17 @@ async function propertyResearch(url) {
   const parcel = await countyPointQuery(source.parcel, point);
   let zoning = null;
   try { zoning = await countyPointQuery(source.zoning, point); } catch (_) { zoning = null; }
-  if (!parcel) return json({
-    matchedAddress: point.matchedAddress, county: point.countyName, countyKey,
-    parcelFound: false, zoningFound: Boolean(zoning), parcel: null, zoning: zoning || null,
-    sources: { address: "U.S. Census Geocoder", parcel: source.parcel, zoning: source.zoning },
-    note: "Address located, but the county parcel layer did not return a parcel at that point. Verify the parcel directly with the county."
-  });
+  let market=null;
+  try {
+    const geography={state:point.stateFips,county:point.countyFips};
+    const [oldRows,currentRows]=await Promise.all([fetchACS(2020,geography,env.CENSUS_API_KEY),fetchACS(2024,geography,env.CENSUS_API_KEY)]);
+    const old=oldRows[0],current=currentRows[0];
+    if(old&&current&&old.population>0)market={population2020:old.population,population2024:current.population,populationChangePct:(current.population-old.population)/old.population*100,occupiedHomes:current.occupied,renterSharePct:current.occupied?current.renters/current.occupied*100:null,source:"U.S. Census ACS 5-year estimates (2020 and 2024)"};
+  } catch (_) { market=null; }
+  if (!parcel) {
+    const evaluation=buildAutomaticEvaluation(null,market,buildType,zoning);
+    return json({matchedAddress:point.matchedAddress,county:point.countyName,countyKey,parcelFound:false,zoningFound:Boolean(zoning),parcel:null,zoning:zoning||null,market,automaticEvaluation:evaluation,sources:{address:"U.S. Census Geocoder",parcel:source.parcel,zoning:source.zoning},note:"Address located, but the county parcel layer did not return a parcel. The score uses only available county market data; parcel-specific fit is unavailable."});
+  }
   const details = countyKey === "kootenai" ? {
     parcelId: pickField(parcel, ["PIN", "PID", "Serial"]),
     situsAddress: pickField(parcel, ["Loc_Addr", "Addr1"]),
@@ -193,17 +224,18 @@ async function propertyResearch(url) {
   } : {
     parcelId: pickField(parcel, ["PID_NUM", "PARCEL", "ParcelID", "PIN"]),
     situsAddress: pickField(parcel, ["site_address", "FULLADDR", "SITE_ADDRESS"]),
-    city: pickField(parcel, ["CITY", "City"]),
+    city: pickField(parcel, ["site_city", "CITY", "City"]),
     acreage: pickField(parcel, ["acreage", "ACREAGE", "Acres"]),
-    assessedValue: pickField(parcel, ["AssessedValue", "TOTAL_VALUE", "TotalValue"]),
+    assessedValue: pickField(parcel, ["assessed_amt", "AssessedValue", "TOTAL_VALUE", "TotalValue"]),
     parcelZoning: pickField(parcel, ["ZONING", "ZONECLASS", "ZONEDESC"])
   };
+  const evaluation=buildAutomaticEvaluation(details,market,buildType,zoning||details.parcelZoning);
   return json({
-    matchedAddress: point.matchedAddress, county: point.countyName, countyKey,
-    parcelFound: true, zoningFound: Boolean(zoning || details.parcelZoning), parcel: details,
+    matchedAddress: point.matchedAddress, county: point.countyName, countyKey, buildType, askingPrice,
+    parcelFound: true, zoningFound: Boolean(zoning || details.parcelZoning), parcel: details, market, automaticEvaluation:evaluation,
     zoning: zoning ? {
-      code: pickField(zoning, ["ZONECLASS", "ZONING", "ZONE", "ZONING_CODE", "ZoneCode"]),
-      description: pickField(zoning, ["ZONEDESC", "ZONE_DESC", "DESCRIPTION", "ZoneLabel"])
+      code: pickField(zoning, ["ZONECLASS", "ZONING", "ZONE", "ZONING_CODE", "ZoneCode", "ZONE_NAME"]),
+      description: pickField(zoning, ["ZONEDESC", "ZONE_DESC", "DESCRIPTION", "ZoneLabel", "LABEL"])
     } : null,
     sources: { address: "U.S. Census Geocoder", parcel: source.parcel, zoning: source.zoning },
     note: "County GIS records are informational. Confirm parcel identity, zoning, assessed values, allowed uses, and development requirements with the county before making a purchase or design decision."
@@ -215,7 +247,7 @@ export default {
     const url = new URL(request.url);
     if (url.pathname === "/api/property-research" && request.method === "GET") {
       try {
-        return await propertyResearch(url);
+        return await propertyResearch(url, env);
       } catch (error) {
         return json({ error: error && error.message ? error.message : "Unable to retrieve county property records." }, 502);
       }
