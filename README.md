@@ -19,10 +19,8 @@ The app currently lets users:
 - Calculate a weighted score out of 100.
 - Save multiple property evaluations in the browser.
 - Search and compare saved properties.
-- Use the Growth Scout to add and rank candidate neighborhoods based on buyer/renter interest, transportation investment, jobs, development activity, relative affordability, and amenities.
 - Use the Opportunity Finder for a nationwide market scan or a Spokane–Coeur d’Alene regional search, with a selected building type and radius shown as context.
 - Choose the intended project type for location research: duplex, single-family house, apartment building, townhouse, condo, mixed-use building, or a custom project.
-- Record a major infrastructure project, its status, research source, date checked, and notes for each area.
 - Open a property report with its score breakdown and due-diligence checklist.
 - Edit or delete saved evaluations.
 
@@ -91,7 +89,7 @@ Map information should be treated as an initial research aid, not a final determ
 
 Open `index.html` in a modern browser, or enable GitHub Pages for this repository and open the published site. No build step or package installation is required.
 
-Saved property evaluations and Growth Scout areas are stored in the browser's local storage on the device where they were entered. They are not synced to an account or shared between devices.
+Saved property evaluations are stored in the browser's local storage on the device where they were entered. They are not synced to an account or shared between devices.
 
 ## Project pages
 
@@ -105,7 +103,7 @@ Beyond the planned Interactive Map, a fuller version could add parcel search, li
 
 ## Important limitations
 
-The first live market-data connector queries Census ACS county-level population and housing estimates through a server-side Cloudflare Pages Function. It requires a Census API key configured as a server-side environment variable. It does not query live property listings, GPS, news, parcel availability, or parcel-level zoning, and it does not return verified parcel recommendations.\n\nThis is a front-end prototype, not a live property-search or real-estate underwriting service. Users enter property information, neighborhood candidates, and signal ratings themselves; the Growth Scout does not automatically discover hot markets or monitor freeway plans, news, listings, or market data. The app does not verify listings, zoning, parcel boundaries, utilities, comparable sales, construction costs, or resale forecasts. Scores are structured user assessments, not guarantees of buildability, profitability, or a future sale.
+The first live market-data connector queries Census ACS county-level population and housing estimates through a server-side Cloudflare Pages Function. It requires a Census API key configured as a server-side environment variable. It does not query live property listings, GPS, news, parcel availability, or parcel-level zoning, and it does not return verified parcel recommendations.\n\nThis is a front-end prototype, not a live property-search or real-estate underwriting service. Users enter property information themselves; property scores are structured user assessments, not guarantees of buildability, profitability, or a future sale. The app does not verify listings, zoning, parcel boundaries, utilities, comparable sales, construction costs, or resale forecasts. Scores are structured user assessments, not guarantees of buildability, profitability, or a future sale.
 
 Before purchasing land or building, verify zoning, title, surveys, access, utilities, environmental and geotechnical conditions, permits, construction costs, and financing with qualified professionals and local authorities.
 
