@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#f5f5f2">
+<title>Land Finder — Where to Build Next?</title>
+<style>
+:root{--ink:#171717;--muted:#686862;--paper:#f5f5f2;--white:#fff;--line:#deded8;--accent:#b9512e;--soft:#ecece7}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:15px/1.55 Inter,Arial,sans-serif}a{color:inherit}.wrap{max-width:1120px;margin:auto;padding:clamp(22px,5vw,62px)}.top{display:flex;justify-content:space-between;gap:16px;align-items:center;border-bottom:2px solid var(--ink);padding-bottom:18px}.brand{font-size:12px;font-weight:800;letter-spacing:.16em}.top a,.text-link{font-size:11px;font-weight:800;letter-spacing:.08em;text-decoration:none}.eyebrow{font-size:10px;font-weight:800;letter-spacing:.18em;text-transform:uppercase;color:var(--accent)}h1{font-size:clamp(42px,7vw,76px);line-height:.98;letter-spacing:-.065em;font-weight:550;margin:14px 0 18px;max-width:850px}.intro{color:var(--muted);font-size:17px;max-width:760px}.panel{background:#fff;border:1px solid var(--line);padding:clamp(20px,4vw,34px);margin-top:30px}.fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}.field{display:flex;flex-direction:column;gap:7px}.field label{font-size:10px;font-weight:800;letter-spacing:.12em;text-transform:uppercase}.field select,.field input{width:100%;padding:13px;border:1px solid #cfcfc8;background:#fff;color:var(--ink);font:inherit;border-radius:0}.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:22px}.btn{display:inline-flex;align-items:center;justify-content:center;padding:13px 17px;background:var(--ink);color:#fff;text-decoration:none;border:1px solid var(--ink);font-size:11px;font-weight:800;letter-spacing:.08em;cursor:pointer}.btn:hover{background:#393939}.btn.alt{background:transparent;color:var(--ink)}.btn.alt:hover{background:var(--soft)}.results{display:none;margin-top:26px}.results.show{display:block}.result-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:14px}.source{background:#fff;border:1px solid var(--line);padding:20px}.source h3{font-size:20px;margin:4px 0 8px}.source p{font-size:13px;color:var(--muted);margin:0 0 16px}.note{background:#ecece8;border-left:4px solid var(--accent);padding:16px 18px;color:#555;font-size:13px;margin-top:24px}.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:28px}.step{border-top:2px solid var(--ink);padding-top:12px}.step b{display:block;font-size:11px;letter-spacing:.1em;color:var(--accent)}.step h3{font-size:17px;margin:8px 0 4px}.step p{font-size:13px;color:var(--muted);margin:0}.foot{border-top:2px solid var(--ink);margin-top:48px;padding-top:18px;display:flex;justify-content:space-between;gap:12px;color:var(--muted);font-size:11px}@media(max-width:700px){.fields,.result-grid,.steps{grid-template-columns:1fr}.top,.foot{align-items:flex-start;flex-direction:column}}
+</style>
+</head>
+<body><main class="wrap">
+<header class="top"><div class="brand">WHERE TO BUILD NEXT? / LAND FINDER</div><a href="index.html">← PROJECT HOME</a></header>
+<section style="padding:38px 0 8px"><div class="eyebrow">Property discovery</div><h1>Find a property with development potential.</h1><p class="intro">Search for vacant land, existing houses that may be teardown candidates, and other residential redevelopment opportunities in the Spokane and Coeur d'Alene regions.</p></section>
+<section class="panel">
+<div class="eyebrow">Build your search</div>
+<h2 style="font-size:26px;letter-spacing:-.04em;margin:8px 0 20px">What kind of opportunity are you looking for?</h2>
+<div class="fields">
+<div class="field"><label for="area">Search area</label><select id="area"><option value="Spokane County, Washington">Spokane County, Washington</option><option value="Kootenai County, Idaho">Kootenai County, Idaho</option><option value="Spokane, Washington">Spokane, Washington</option><option value="Coeur d'Alene, Idaho">Coeur d'Alene, Idaho</option><option value="Post Falls, Idaho">Post Falls, Idaho</option><option value="Hayden, Idaho">Hayden, Idaho</option></select></div>
+<div class="field"><label for="kind">Property type</label><select id="kind"><option value="vacant land lots for sale">Vacant lots</option><option value="older single family houses for sale potential teardown redevelopment">Existing houses / potential teardowns</option><option value="residential properties lots houses redevelopment opportunities for sale">All redevelopment opportunities</option></select></div>
+<div class="field"><label for="price">Maximum asking price (optional)</label><input id="price" type="number" min="0" placeholder="e.g. 500000"></div>
+<div class="field"><label for="acreage">Minimum lot size (optional)</label><select id="acreage"><option value="">Any lot size</option><option value="at least 0.25 acre">0.25+ acres</option><option value="at least 0.5 acre">0.5+ acres</option><option value="at least 1 acre">1+ acre</option><option value="at least 2 acres">2+ acres</option></select></div>
+</div>
+<div class="actions"><button class="btn" id="search">SEARCH AVAILABLE PROPERTIES ↗</button><a class="btn alt" href="tool.html">EVALUATE AN ADDRESS</a></div>
+<div class="results" id="results" aria-live="polite">
+<div class="eyebrow">Your listing searches are ready</div>
+<p style="color:var(--muted);font-size:13px">Open a listing source to see current search results. Availability, price, and status must be confirmed with the listing agent or source website.</p>
+<div class="result-grid">
+<article class="source"><div class="eyebrow">Listing source 01</div><h3>Zillow</h3><p>Search listings matching your location and property criteria.</p><a class="btn" id="zillow" target="_blank" rel="noopener">OPEN ZILLOW SEARCH ↗</a></article>
+<article class="source"><div class="eyebrow">Listing source 02</div><h3>Realtor.com</h3><p>Compare active land and residential listings in your selected area.</p><a class="btn" id="realtor" target="_blank" rel="noopener">OPEN REALTOR.COM SEARCH ↗</a></article>
+<article class="source"><div class="eyebrow">Listing source 03</div><h3>Broader web search</h3><p>Find additional listing pages and local broker sites that may not appear in one portal.</p><a class="btn alt" id="websearch" target="_blank" rel="noopener">SEARCH THE WEB ↗</a></article>
+<article class="source"><div class="eyebrow">Next step</div><h3>Evaluate a candidate</h3><p>Copy the property's street address into the existing evaluation tool to run the available county and market research.</p><a class="btn alt" href="tool.html">OPEN PROPERTY EVALUATION ↗</a></article>
+</div></div>
+</section>
+<div class="note"><strong>Important:</strong> This first version opens current listing searches on external sites; it does not yet import listing cards or photos directly into Where to Build Next?. Direct MLS feeds require approved data access. A house being old or inexpensive does not mean it can legally or economically be demolished—verify zoning, demolition permits, historic status, utilities, site constraints, and redevelopment costs before treating it as a teardown opportunity.</div>
+<section style="margin-top:42px"><div class="eyebrow">How the finder works</div><div class="steps"><article class="step"><b>01 / DISCOVER</b><h3>Find listings</h3><p>Search vacant lots and existing residential properties in the target counties.</p></article><article class="step"><b>02 / SCREEN</b><h3>Check the parcel</h3><p>Use the existing evaluation tool to research an address with available public data.</p></article><article class="step"><b>03 / VERIFY</b><h3>Confirm feasibility</h3><p>Check zoning, demolition rules, access, utilities, costs, and permitted uses with local authorities.</p></article></div></section>
+<footer class="foot"><strong>ELLIE D'ANDRE</strong><span>WHERE TO BUILD NEXT? · LAND FINDER</span></footer>
+</main>
+<script>
+const $=id=>document.getElementById(id);
+function buildSearch(){
+ const area=$('area').value, kind=$('kind').value, price=$('price').value.trim(), acreage=$('acreage').value;
+ const terms=[kind,area,acreage,price?'under $'+Number(price).toLocaleString('en-US'):'', 'for sale'].filter(Boolean).join(' ');
+ const q=encodeURIComponent(terms);
+ $('zillow').href='https://www.google.com/search?q='+encodeURIComponent('site:zillow.com '+terms);
+ $('realtor').href='https://www.google.com/search?q='+encodeURIComponent('site:realtor.com/realestateandhomes-detail '+terms);
+ $('websearch').href='https://www.google.com/search?q='+q;
+ $('results').classList.add('show');
+ $('results').scrollIntoView({behavior:'smooth',block:'nearest'});
+}
+$('search').addEventListener('click',buildSearch);
+</script></body></html>
